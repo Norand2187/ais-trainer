@@ -224,13 +224,21 @@ h3.sec{font-size:20px;margin:0 0 12px}
 <style>
 .theory[hidden]{display:none}
 .scroll{overflow-x:auto;max-width:100%}
-.theory{padding-block:28px 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
-.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px;padding-right:4px}
+.theory{padding:28px 24px 72px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px;align-items:start}
+.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px;padding-right:6px;scrollbar-width:thin}
 .toc b{display:block;margin:14px 0 4px;font-size:13px;color:var(--mute);font-weight:600}
 .toc b:first-child{margin-top:0}
 .toc button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 10px;border-radius:8px;line-height:1.35;color:var(--ink)}
 .toc button:hover{background:var(--soft)}
-.tbody{max-width:780px}
+.tbody{max-width:1000px;width:100%;margin-left:max(0px,calc((100vw - 1000px) / 2 - 330px));margin-right:auto}
+.lead{color:var(--mute);font-size:17px;margin:0 0 14px}
+.mod h4{font-size:18px;line-height:1.3;margin:24px 0 8px}
+.mod ol{padding-left:22px;margin:8px 0}
+.mod td b,.mod li b{font-weight:600}
+.glq{width:100%;max-width:420px;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:4px 0 8px}
+.glq:focus{outline:3px solid var(--teal);outline-offset:1px}
+.gl td:first-child{font-weight:600;white-space:nowrap}
+.gl tr[hidden]{display:none}
 .tintro{margin:0 0 24px;color:var(--mute)}
 .gh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--band);color:#fff;border-radius:14px;padding:14px 18px;margin:36px 0 8px}
 .gh:first-of-type{margin-top:0}
@@ -239,7 +247,7 @@ h3.sec{font-size:20px;margin:0 0 12px}
 .mod{padding:18px 0 22px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
 .mod h3{font-size:22px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
 .mod .en{display:block;font-size:14px;color:var(--mute);font-weight:500;letter-spacing:0;margin-top:2px}
-.mod p,.mod li{font-size:16px}
+.mod p,.mod li{font-size:16.5px}
 .mod ul{padding-left:20px;margin:8px 0}
 .mod li{margin:4px 0}
 .mod table{border-collapse:collapse;width:100%;margin:10px 0 12px;font-size:15px}
@@ -256,485 +264,1288 @@ body.v-theory .lang{display:none}
 body.v-theory .mid .wrap{padding-right:max(16px,4vw)}
 body.v-theory .mid h1{padding-right:0}
 </style>
-<section class="wrap theory" id="theory-view" hidden>
+<section class="theory" id="theory-view" hidden>
   <nav class="toc" id="toc" aria-label="Содержание теории"></nav>
   <div class="tbody" id="tbody">
     <p class="tintro">Краткая выжимка курса CCNA ITN v7 по модулям: то, что нужно для теста. Термины даны и по-русски, и по-английски, как на экзамене. Блоки «В тесте» отвечают на конкретные вопросы из банка.</p>
 <section class="gh" data-g="1"><h2>Модули 1–3</h2><button type="button" class="ghost" data-start="1">Мини-экзамен по модулям 1–3</button></section>
 
 <article class="mod" id="mod-1"><h3>1. Сети сегодня <span class="en">Networking Today</span></h3>
-<p><b>Компоненты сети:</b> оконечные устройства (hosts: ПК, серверы, телефоны), промежуточные устройства (intermediary: коммутаторы, маршрутизаторы, межсетевые экраны, точки доступа) и среды передачи (media: медь, оптика, радио).</p>
+<p class="lead">Модуль о том, из чего состоит сеть, какие сети бывают, как к ним подключаются и какой должна быть хорошая сеть.</p>
+
+<h4>Из чего состоит любая сеть</h4>
+<div class="scroll"><table><thead><tr><th>Компонент</th><th>Роль</th><th>Примеры</th></tr></thead><tbody>
+<tr><td><b>Оконечные устройства</b> (end devices, hosts — хосты)</td><td>Создают и получают сообщения: источник или получатель данных. У каждого есть адрес.</td><td>ПК, ноутбук, сервер, смартфон, IP-телефон, сетевой принтер, камера</td></tr>
+<tr><td><b>Промежуточные устройства</b> (intermediary devices)</td><td>Доставляют сообщения между хостами, но сами их не создают и не потребляют.</td><td>Коммутатор (switch), маршрутизатор (router), межсетевой экран (firewall), точка доступа Wi-Fi</td></tr>
+<tr><td><b>Среда передачи</b> (media)</td><td>Физический канал, по которому идёт сигнал.</td><td>Медный кабель (электрические импульсы), оптоволокно (свет), радио (Wi-Fi)</td></tr>
+</tbody></table></div>
+<p><b>Что делают промежуточные устройства:</b></p>
 <ul>
-<li><b>Клиент–сервер:</b> сервер предоставляет ресурс, клиент запрашивает.</li>
-<li><b>Peer-to-peer (одноранговая сеть):</b> ресурсы делятся без выделенного сервера, каждое устройство может быть и клиентом, и сервером. Дёшево и просто, но плохо масштабируется и менее безопасно.</li>
-<li><b>Типы сетей:</b> LAN — небольшая территория одной организации, высокая скорость; WAN — большие расстояния (связь филиалов со штаб-квартирой), обычно через провайдера; также MAN, WLAN, SAN. Intranet — внутренняя сеть, extranet — доступ партнёрам.</li>
-<li><b>Подключение к Интернету.</b> Дом: cable, <b>DSL</b> (высокоскоростная цифровая передача по обычной телефонной линии), cellular, satellite, dial-up. Бизнес: <b>leased line</b> (выделенная симметричная линия), Metro Ethernet, business DSL.</li>
-<li><b>Конвергентная сеть:</b> голос, видео и данные идут по одной инфраструктуре. Главная цель — дешевле развернуть и обслуживать.</li>
+<li>восстанавливают (регенерируют) и передают сигнал дальше;</li>
+<li>хранят сведения о путях в сети и при сбое направляют данные в обход;</li>
+<li>сообщают об ошибках связи;</li>
+<li>расставляют приоритеты трафика (QoS);</li>
+<li>пропускают или блокируют поток по правилам безопасности.</li>
 </ul>
-<p><b>Четыре характеристики надёжной сети:</b></p>
-<div class="scroll"><table><thead><tr><th>Характеристика</th><th>Смысл</th></tr></thead><tbody>
-<tr><td>Fault tolerance (отказоустойчивость)</td><td>Резервирование (redundancy) и быстрое восстановление после сбоя: например, резервный канал к провайдеру включается за секунды.</td></tr>
-<tr><td>Scalability (масштабируемость)</td><td>Быстрый рост под новых пользователей и приложения без ухудшения сервиса для текущих.</td></tr>
-<tr><td>QoS (качество обслуживания)</td><td>Механизмы управления трафиком при перегрузке. Приоритеты: голос и видео в реальном времени выше финансовых транзакций, а обычный веб ниже всех.</td></tr>
-<tr><td>Security (безопасность)</td><td>Конфиденциальность, целостность, доступность (CIA), защита от несанкционированного доступа.</td></tr>
+<p>Варианты ответа «работает как клиент или сервер» и «является каналом» к промежуточным устройствам не относятся: первое — роль хоста, второе — роль среды.</p>
+<ul>
+<li><b>NIC</b> (Network Interface Card — сетевой адаптер) — плата или чип, через который устройство подключается к сети.</li>
+<li><b>Физический порт</b> — разъём на устройстве. <b>Интерфейс</b> — порт маршрутизатора или коммутатора, подключённый к отдельной сети.</li>
+<li><b>Топологические схемы.</b> Физическая показывает, где стоят устройства и как проложены кабели. Логическая показывает устройства, порты и схему адресов.</li>
+</ul>
+
+<h4>Роли хостов</h4>
+<ul>
+<li><b>Клиент–сервер.</b> <b>Сервер</b> — хост с программой, которая предоставляет услугу: веб-сайт, почту, файлы. <b>Клиент</b> — хост с программой, которая эту услугу запрашивает (браузер, почтовый клиент). Один компьютер может одновременно запускать и серверное, и клиентское ПО.</li>
+<li><b>P2P</b> (Peer-to-Peer, одноранговая сеть) — каждый компьютер равноправен и может быть одновременно клиентом и сервером, выделенного сервера нет. Плюсы: просто и дёшево. Минусы: нет централизованного управления, слабая безопасность и масштабируемость, производительность падает при нагрузке. Подходит для дома и маленького офиса.</li>
+</ul>
+
+<h4>Типы сетей</h4>
+<div class="scroll"><table><thead><tr><th>Сокращение</th><th>Расшифровка</th><th>Охват и назначение</th><th>Кто владеет и управляет</th><th>Кто пользуется</th></tr></thead><tbody>
+<tr><td><b>PAN</b></td><td>Personal Area Network — персональная сеть</td><td>Несколько метров вокруг человека: телефон, наушники, часы (Bluetooth)</td><td>Сам человек</td><td>Один владелец</td></tr>
+<tr><td><b>LAN</b></td><td>Local Area Network — локальная сеть</td><td>Небольшая территория: квартира, офис, здание, кампус. Высокая скорость внутри.</td><td>Одна организация или человек</td><td>Сотрудники, жильцы</td></tr>
+<tr><td><b>WLAN</b></td><td>Wireless LAN — беспроводная локальная сеть</td><td>LAN по радио (Wi-Fi) в пределах здания</td><td>Владелец LAN</td><td>Пользователи LAN</td></tr>
+<tr><td><b>MAN</b></td><td>Metropolitan Area Network — городская сеть</td><td>Город или его часть, больше LAN, меньше WAN</td><td>Обычно провайдер или администрация города</td><td>Организации и жители города</td></tr>
+<tr><td><b>WAN</b></td><td>Wide Area Network — глобальная (территориальная) сеть</td><td>Большие расстояния: соединяет LAN разных городов и стран, например филиалы со штаб-квартирой</td><td>Обычно провайдер (ISP); компания арендует у него каналы</td><td>Организации, связывающие свои площадки</td></tr>
+<tr><td><b>SAN</b></td><td>Storage Area Network — сеть хранения данных</td><td>Быстрая сеть между серверами и системами хранения</td><td>Организация (ЦОД)</td><td>Серверы</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Сеть</th><th>Что это</th><th>Кто имеет доступ</th></tr></thead><tbody>
+<tr><td><b>Интернет</b></td><td>Всемирная сеть взаимосвязанных сетей. Единого владельца нет; стандарты задают IETF, ICANN, IAB.</td><td>Все</td></tr>
+<tr><td><b>Intranet</b> (интранет)</td><td>Частная сеть организации: внутренние сайты, документы.</td><td>Только сотрудники организации</td></tr>
+<tr><td><b>Extranet</b> (экстранет)</td><td>Защищённый доступ к части ресурсов организации извне.</td><td>Партнёры, поставщики, клиенты (например, больница даёт доступ врачам из других клиник)</td></tr>
+</tbody></table></div>
+
+<h4>Подключение к Интернету</h4>
+<p><b>ISP</b> (Internet Service Provider) — интернет-провайдер, компания, которая подключает дома и организации к Интернету.</p>
+<div class="scroll"><table><thead><tr><th>Тип</th><th>Расшифровка и среда</th><th>Особенности</th><th>Для кого</th></tr></thead><tbody>
+<tr><td><b>Cable</b></td><td>Кабельное подключение по коаксиальному кабелю кабельного ТВ</td><td>Высокая скорость; полоса делится с соседями, поэтому «плавает»</td><td>Дом</td></tr>
+<tr><td><b>DSL</b></td><td>Digital Subscriber Line — цифровая абонентская линия, по обычной телефонной линии</td><td>Высокая скорость, данные идут на частотах выше голосовых, телефон остаётся свободным. Обычно асимметричная (ADSL: загрузка быстрее отдачи).</td><td>Дом; бизнес-вариант — SDSL (симметричная)</td></tr>
+<tr><td><b>Cellular</b></td><td>Сотовая сеть (4G/LTE, 5G)</td><td>Мобильность, скорость зависит от покрытия</td><td>Дом, мобильные пользователи</td></tr>
+<tr><td><b>Satellite</b></td><td>Спутник</td><td>Работает где угодно, но задержка большая: геостационарная орбита около 36 000 км, около 600 мс туда и обратно. Для голоса плохо.</td><td>Сельская местность</td></tr>
+<tr><td><b>Dial-up</b></td><td>Коммутируемое подключение: модем по телефонной линии</td><td>Очень медленно, занимает линию</td><td>Устарело, только где нет альтернатив</td></tr>
+<tr><td><b>Leased line</b></td><td>Выделенная арендованная линия провайдера</td><td>Канал не делится ни с кем: <b>симметричный, гарантированный</b>, дорогой</td><td>Бизнес</td></tr>
+<tr><td><b>Metro Ethernet</b></td><td>Ethernet WAN — Ethernet-технологии на городских расстояниях</td><td>Высокая скорость, привычный Ethernet</td><td>Бизнес</td></tr>
+</tbody></table></div>
+
+<h4>Конвергентная сеть</h4>
+<p>Раньше для телефона, ТВ и данных строили три отдельные сети. В <b>конвергентной</b> (converged) сети голос, видео и данные идут по одной инфраструктуре и одним правилам. Главная цель — <b>снизить стоимость развёртывания и обслуживания</b>, а не «обрабатывать все пакеты одинаково».</p>
+
+<h4>Четыре характеристики надёжной сети</h4>
+<div class="scroll"><table><thead><tr><th>Характеристика</th><th>Что значит</th><th>Как достигается</th><th>Слова-подсказки в вопросе</th></tr></thead><tbody>
+<tr><td><b>Fault tolerance</b> — отказоустойчивость</td><td>Сеть продолжает работать при отказе части оборудования и быстро восстанавливается</td><td>Избыточность (redundancy): резервные пути и каналы; коммутация пакетов — пакеты сами идут в обход</td><td>«быстро восстанавливается», «резервный канал»</td></tr>
+<tr><td><b>Scalability</b> — масштабируемость</td><td>Сеть растёт под новых пользователей и приложения без ухудшения сервиса для текущих</td><td>Стандартные протоколы, иерархический дизайн</td><td>«быстро растёт без влияния на существующих»</td></tr>
+<tr><td><b>QoS</b> (Quality of Service) — качество обслуживания</td><td>При перегрузке важный трафик обслуживается первым</td><td>Классификация трафика и очереди с приоритетами</td><td>«управление перегрузкой», «приоритет»</td></tr>
+<tr><td><b>Security</b> — безопасность</td><td>Защита оборудования и данных от несанкционированного доступа</td><td>Защита инфраструктуры (физический доступ) и информации (шифрование, пароли, межсетевые экраны)</td><td>«несанкционированный доступ»</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Тренды:</b> BYOD (свои устройства на работе), онлайн-совместная работа, видео, <b>облака</b> (расширяют возможности сети без вложений в инфраструктуру, персонал и ПО), умный дом, <b>powerline</b> (сеть по электропроводке), беспроводной широкополосный доступ.</li>
-<li><b>Угрозы:</b> вирусы, черви, трояны, spyware, атаки нулевого дня, DoS, перехват данных, кража личности (identity theft — использование украденных учётных данных).</li>
-<li><b>Защита.</b> Дома и в компании: надёжные пароли, антивирус, антишпион, персональный firewall. Только в корпоративной среде: выделенный межсетевой экран, ACL, <b>IPS</b>, <b>VPN</b>.</li>
+<li><b>Порядок приоритетов QoS:</b> голос (его нельзя задерживать; при задержке больше 150 мс разговор разваливается) → видео в реальном времени → важные транзакции (базы данных, финансы) → веб и почта (best effort).</li>
+<li><b>CIA</b> — три цели безопасности: <b>Confidentiality</b> (конфиденциальность: данные читает только адресат), <b>Integrity</b> (целостность: данные не изменены в пути), <b>Availability</b> (доступность: данные и сервисы доступны вовремя).</li>
 </ul>
-<p><b>Что делают промежуточные устройства:</b> восстанавливают и передают сигнал дальше, хранят сведения о путях в сети, при сбое направляют данные в обход, сообщают об ошибках, расставляют приоритеты трафика (QoS), пропускают или блокируют поток по правилам безопасности. Источником или получателем сообщения они не бывают, а «канал» — это среда, а не устройство.</p>
+
+<h4>Тренды</h4>
 <ul>
-<li><b>Cable</b> идёт по кабельному ТВ, и полоса делится с соседями. <b>Satellite</b> даёт большую задержку (около 600 мс туда и обратно), поэтому плохо подходит для голоса.</li>
-<li><b>CIA:</b> confidentiality — данные читает только адресат; integrity — данные не изменены; availability — данные доступны вовремя.</li>
-<li>Масштабируемость достигается стандартными протоколами и иерархическим дизайном. Отказоустойчивость — избыточными путями и коммутацией пакетов: пакеты сами идут в обход отказавшего участка.</li>
-<li>Признак в вопросе: «растёт» — это масштабируемость, «восстанавливается» — отказоустойчивость.</li>
+<li><b>BYOD</b> (Bring Your Own Device — «приноси своё устройство») — сотрудники используют личные ноутбуки и телефоны для доступа к корпоративной сети.</li>
+<li><b>Онлайн-совместная работа</b> (collaboration: Webex, Teams) и <b>видеосвязь</b>.</li>
+<li><b>Облачные вычисления</b> (cloud computing) — приложения и хранилища у провайдера в дата-центре. Возможности сети расширяются <b>без вложений</b> в свою инфраструктуру, персонал и ПО. Виды облаков:
+  <ul>
+  <li>public — для всех (например, Google Drive);</li>
+  <li>private — для одной организации;</li>
+  <li>hybrid — смесь двух предыдущих;</li>
+  <li>community — для отрасли, например медицины.</li>
+  </ul></li>
+<li><b>Умный дом</b> (smart home) — бытовые устройства подключены к сети.</li>
+<li><b>Powerline networking</b> — сеть по электропроводке: адаптер в розетке передаёт данные по проводам там, где не дотянуть кабель и плохо ловит Wi-Fi.</li>
+<li><b>Wireless broadband</b> — беспроводной широкополосный доступ. <b>WISP</b> (Wireless Internet Service Provider) — провайдер, который подключает абонентов по радиоканалу (часто в сельской местности).</li>
 </ul>
-<div class="key"><b>В тесте</b><ul><li>Сценарий «вход по паролю + важно качество видео + резервный канал включился незаметно» описывает security, QoS и fault tolerance. Scalability, integrity и powerline в нём НЕ описаны.</li><li>Только в корпоративной среде используют VPN и IPS.</li></ul></div>
+
+<h4>Безопасность</h4>
+<ul>
+<li><b>Внешние угрозы:</b> вирусы, черви, трояны; spyware и adware (шпионское и рекламное ПО); атаки нулевого дня (zero-day — до выхода исправления); атаки злоумышленников; <b>DoS</b> (Denial of Service — отказ в обслуживании); перехват данных; <b>кража личности</b> (identity theft — использование украденных учётных данных). <b>Внутренние угрозы</b> — от сотрудников, случайные или намеренные.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th>Средство защиты</th><th>Расшифровка и назначение</th><th>Где используется</th></tr></thead><tbody>
+<tr><td>Антивирус, антишпион (antispyware)</td><td>Защищают хост от вредоносного ПО</td><td>Дом и компания</td></tr>
+<tr><td>Firewall filtering</td><td>Межсетевой экран: фильтрует трафик. Дома — программа на ПК или функция роутера.</td><td>Дом и компания</td></tr>
+<tr><td>Dedicated firewall</td><td>Отдельное устройство межсетевого экрана с расширенной фильтрацией</td><td>Только компания</td></tr>
+<tr><td><b>ACL</b></td><td>Access Control List — список контроля доступа: правила, какой трафик пропустить или запретить</td><td>Только компания</td></tr>
+<tr><td><b>IPS</b></td><td>Intrusion Prevention System — система предотвращения вторжений: ищет атаки (в том числе zero-day и быстро распространяющиеся угрозы) и блокирует их</td><td>Только компания</td></tr>
+<tr><td><b>VPN</b></td><td>Virtual Private Network — виртуальная частная сеть: зашифрованный туннель для безопасного удалённого доступа сотрудников</td><td>Только компания</td></tr>
+</tbody></table></div>
+<p><b>CCNA</b> (Cisco Certified Network Associate) — базовая сертификация сетевого инженера Cisco; этот курс — её первая часть, <b>ITN</b> (Introduction to Networks).</p>
+<div class="key"><b>В тесте</b><ul><li>Сценарий «вход по паролю + важно качество видео + резервный канал включился незаметно» описывает security, QoS и fault tolerance. Scalability, integrity и powerline в нём НЕ описаны.</li><li>Только в корпоративной среде используют VPN и IPS. Пароли, антивирус и антишпион есть и дома.</li><li>Филиалы в других странах, всегда связанные со штаб-квартирой, — это WAN. Высокая скорость по телефонной линии — DSL. Выделенный симметричный канал — leased line.</li></ul></div>
 </article>
 
-<article class="mod" id="mod-2"><h3>2. Базовая настройка коммутатора и устройств <span class="en">Basic Switch and End Device Configuration</span></h3>
+<article class="mod" id="mod-2"><h3>2. Базовая настройка коммутатора и оконечного устройства <span class="en">Basic Switch and End Device Configuration</span></h3>
+<p class="lead">Как получить доступ к операционной системе Cisco, перемещаться по её режимам, задать имя, пароли, IP-адрес и сохранить настройки.</p>
+
+<h4>Операционная система</h4>
 <ul>
-<li><b>ОС:</b> ядро (kernel) работает с оборудованием, <b>оболочка (shell)</b> — интерфейс между пользователем и ядром (CLI или GUI). Cisco IOS хранится во flash.</li>
-<li><b>Доступ к CLI:</b> console (rollover-кабель, вне сети), <b>SSH</b> (шифрует сеанс, рекомендуется), Telnet (открытый текст), AUX. Программы: PuTTY, Tera Term.</li>
+<li><b>Ядро</b> (kernel) работает с оборудованием: процессором, памятью, портами.</li>
+<li><b>Оболочка</b> (shell) — посредник между пользователем и ядром. Бывает двух видов: <b>CLI</b> (Command-Line Interface — командная строка) и <b>GUI</b> (Graphical User Interface — графический интерфейс).</li>
+<li><b>IOS</b> (Internetwork Operating System) — операционная система маршрутизаторов и коммутаторов Cisco. Хранится во <b>flash</b>-памяти, при работе загружается в <b>RAM</b>. Управляется в основном через CLI. GUI проще, но требует больше ресурсов и не всегда доступен.</li>
 </ul>
-<div class="scroll"><table><thead><tr><th>Режим</th><th>Приглашение</th><th>Как попасть</th></tr></thead><tbody>
-<tr><td>User EXEC</td><td><code>Switch&gt;</code></td><td>после входа</td></tr>
-<tr><td>Privileged EXEC</td><td><code>Switch#</code></td><td><code>enable</code></td></tr>
-<tr><td>Global configuration</td><td><code>Switch(config)#</code></td><td><code>configure terminal</code></td></tr>
-<tr><td>Line / Interface</td><td><code>(config-line)#</code>, <code>(config-if)#</code></td><td><code>line console 0</code>, <code>interface vlan 1</code></td></tr>
+
+<h4>Способы доступа к CLI</h4>
+<div class="scroll"><table><thead><tr><th>Способ</th><th>Расшифровка</th><th>Как работает</th><th>Сеть и IP нужны?</th><th>Шифрование</th></tr></thead><tbody>
+<tr><td><b>Console</b></td><td>Консольный порт</td><td>Прямое подключение консольным (rollover) кабелем. «Аварийный вход»: работает при неработающей сети и для первой настройки. Out-of-band — вне основной сети.</td><td>Нет</td><td>Нет</td></tr>
+<tr><td><b>AUX</b></td><td>Auxiliary — вспомогательный порт</td><td>Удалённый доступ через модем по телефонной линии, тоже out-of-band. Есть не у всех устройств.</td><td>Нет</td><td>Нет</td></tr>
+<tr><td><b>Telnet</b></td><td>Teletype Network</td><td>Удалённый доступ по сети (in-band). Логин, пароль и весь сеанс передаются <b>открытым текстом</b>.</td><td>Да</td><td>Нет</td></tr>
+<tr><td><b>SSH</b></td><td>Secure Shell — защищённая оболочка</td><td>Удалённый доступ по сети с аутентификацией и <b>шифрованием всего сеанса</b>. Рекомендуемый способ.</td><td>Да</td><td>Да</td></tr>
 </tbody></table></div>
-<p><code>exit</code> — на уровень вверх; <code>end</code> или <b>Ctrl+Z</b> — сразу в privileged EXEC. <b>?</b> — справка, <b>Tab</b> — дописывает частично набранное слово, <b>Ctrl+Shift+6</b> — прерывает ping или traceroute.</p>
-<pre>hostname SW1
-enable secret class          ! шифрованный, приоритетнее enable password
+<p><b>Эмуляторы терминала</b> — программы для подключения к CLI: PuTTY, Tera Term, SecureCRT.</p>
+
+<h4>Режимы IOS</h4>
+<div class="scroll"><table><thead><tr><th>Режим</th><th>Приглашение</th><th>Что можно</th><th>Как войти</th></tr></thead><tbody>
+<tr><td>User EXEC — пользовательский</td><td><code>Switch&gt;</code></td><td>Только базовые команды просмотра, ничего менять нельзя</td><td>После входа на устройство</td></tr>
+<tr><td>Privileged EXEC — привилегированный</td><td><code>Switch#</code></td><td>Все команды <code>show</code>, <code>copy</code>, <code>reload</code>, <code>debug</code></td><td><code>enable</code> (назад — <code>disable</code>)</td></tr>
+<tr><td>Global configuration — глобальной конфигурации</td><td><code>Switch(config)#</code></td><td>Настройки всего устройства</td><td><code>configure terminal</code></td></tr>
+<tr><td>Line configuration — конфигурации линии</td><td><code>Switch(config-line)#</code></td><td>Настройка способа доступа (console, vty)</td><td><code>line console 0</code>, <code>line vty 0 15</code></td></tr>
+<tr><td>Interface configuration — конфигурации интерфейса</td><td><code>Switch(config-if)#</code></td><td>Настройка одного порта или интерфейса</td><td><code>interface vlan 1</code>, <code>interface g0/1</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><code>exit</code> — на один уровень вверх (из <code>(config-if)#</code> в <code>(config)#</code>). <code>end</code> или <b>Ctrl+Z</b> — из любого режима конфигурации сразу в <code>#</code>.</li>
+<li>Команда работает только в «своём» режиме: <code>ip address</code> в <code>(config)#</code> будет отклонена.</li>
+<li><b>?</b> — справка по командам. <b>Tab</b> — дописывает частично набранное слово. <b>Ctrl+Shift+6</b> — прерывает ping или traceroute. <b>Ctrl+C</b> — выход из конфигурации. Стрелка вверх — предыдущие команды.</li>
+<li>Команды можно сокращать до однозначного префикса: <code>conf t</code> = <code>configure terminal</code>.</li>
+</ul>
+
+<h4>Имя устройства и пароли</h4>
+<ul>
+<li><code>hostname SW1</code> — имя устройства: одно слово без пробелов, начинается с буквы. После <code>hostname HR Switch</code> будет ошибка, и имя не изменится.</li>
+<li><b>VTY</b> (Virtual Teletype) — виртуальные терминальные линии, через которые идут Telnet- и SSH-сеансы. У коммутатора обычно 16 линий (0–15), у маршрутизатора — 5 (0–4).</li>
+</ul>
+<pre>enable secret class          ! пароль на вход в privileged EXEC, хранится как хеш
 line console 0
- password cisco
- login                       ! без login пароль не спрашивается
+ password cisco               ! пароль на консоль
+ login                        ! без login пароль НЕ спрашивается
 line vty 0 15
  password cisco
  login
-service password-encryption  ! шифрует все пароли в конфиге
-banner motd # Authorized access only #
-interface vlan 1             ! SVI для удалённого управления
- ip address 192.168.1.2 255.255.255.0
- no shutdown
-ip default-gateway 192.168.1.1
-copy running-config startup-config</pre>
+ transport input ssh          ! разрешить на vty только SSH
+service password-encryption  ! зашифровать все открытые пароли в конфиге
+banner motd # Authorized access only #</pre>
 <ul>
-<li><b>running-config</b> лежит в RAM и пропадает при перезагрузке. <b>startup-config</b> лежит в NVRAM; после <code>copy run start</code> новая конфигурация загрузится при следующем старте.</li>
-<li><b>SVI</b> (interface vlan 1) — виртуальный интерфейс, не связанный ни с одним физическим портом. По умолчанию это VLAN 1, через него коммутатором управляют удалённо. Коммутатору L3 IP нужен ещё и для роли шлюза по умолчанию.</li>
-<li>Команда <code>ip address</code> в режиме <code>(config)#</code> будет отклонена: адрес задаётся в режиме интерфейса.</li>
-<li>В баннере символ-разделитель не должен встречаться в тексте, иначе баннер обрежется. Быстро проверить баннер — выйти из EXEC и нажать Enter; самый долгий способ — перезапустить устройство по питанию (power cycle).</li>
+<li><code>enable secret</code> хранится как хеш, его нельзя обратить. <code>enable password</code> хранится открытым текстом и устарел. Если заданы оба, работает <code>enable secret</code>.</li>
+<li><code>service password-encryption</code> — слабое обратимое шифрование (type 7), защищает только от «подглядывания через плечо». <b><code>no service password-encryption</code> не расшифровывает</b> уже зашифрованные пароли, а влияет только на новые.</li>
+<li><b>MOTD</b> (Message Of The Day) — баннер «сообщение дня», показывается при входе: юридическое предупреждение о запрете несанкционированного доступа. Символ-разделитель (здесь #) не должен встречаться в тексте, иначе баннер обрежется. Быстро проверить баннер — выйти из EXEC и нажать Enter; самый долгий способ — перезапустить устройство по питанию (power cycle).</li>
 </ul>
-<div class="scroll"><table><thead><tr><th>Доступ</th><th>Тип</th><th>Нужна сеть и IP</th><th>Шифрование</th></tr></thead><tbody>
-<tr><td>Console, AUX (модем)</td><td>out-of-band</td><td>нет</td><td>нет</td></tr>
-<tr><td>Telnet</td><td>in-band</td><td>да (настроенный SVI)</td><td>нет</td></tr>
-<tr><td>SSH</td><td>in-band</td><td>да</td><td>да</td></tr>
+
+<h4>Где хранится конфигурация</h4>
+<div class="scroll"><table><thead><tr><th>Файл</th><th>Память</th><th>Что будет при выключении</th></tr></thead><tbody>
+<tr><td><b>running-config</b> — текущая конфигурация</td><td><b>RAM</b> (Random Access Memory — оперативная память)</td><td>Пропадёт; изменения действуют сразу, но не сохранены</td></tr>
+<tr><td><b>startup-config</b> — стартовая конфигурация</td><td><b>NVRAM</b> (Non-Volatile RAM — энергонезависимая память)</td><td>Сохранится и загрузится при следующем старте</td></tr>
 </tbody></table></div>
 <ul>
-<li><code>exit</code> из <code>(config-if)#</code> переводит в <code>(config)#</code>, а <code>end</code> или Ctrl+Z — сразу в <code>#</code>.</li>
-<li><code>enable secret</code> хранится как хеш, <code>enable password</code> — открытым текстом. <code>service password-encryption</code> даёт слабое обратимое шифрование (type 7). <b><code>no service password-encryption</code> не расшифровывает</b> уже зашифрованные пароли.</li>
-<li>SVI без <code>no shutdown</code> остаётся в состоянии administratively down. <code>ip default-gateway</code> нужен L2-коммутатору, чтобы отвечать устройствам из других сетей: сам он не маршрутизирует.</li>
-<li><b>SSH по шагам:</b> hostname (не по умолчанию) → <code>ip domain-name</code> (ключ RSA называется hostname.domain, без домена его не создать) → <code>crypto key generate rsa</code> → <code>username … secret …</code> → на vty: <code>login local</code> и <code>transport input ssh</code>; в глобальном режиме <code>ip ssh version 2</code>.</li>
-<li>Имя устройства — одно слово без пробелов. После <code>hostname HR Switch</code> будет ошибка, и имя не изменится.</li>
-<li>В <code>show ip interface brief</code> колонка Status относится к L1, колонка Protocol — к L2. Сброс к заводским настройкам: <code>erase startup-config</code>, затем <code>reload</code>.</li>
-<li>Настройка ПК: IP, маска, шлюз, DNS. Шлюз обязан быть в той же подсети, что и ПК.</li>
+<li><code>copy running-config startup-config</code> — сохранить. <code>reload</code> — перезагрузить (несохранённые изменения пропадут). <code>erase startup-config</code> + <code>reload</code> — сброс к заводским настройкам.</li>
+<li><code>show running-config</code> и <code>show startup-config</code> — посмотреть конфигурацию.</li>
 </ul>
-<div class="key"><b>В тесте</b><ul><li>Вход через консоль в user EXEC требует пароль <code>line console</code>. Переход в privileged EXEC через Telnet требует <code>enable secret</code>, если он задан.</li></ul></div>
+
+<h4>IP-адрес: зачем он коммутатору и ПК</h4>
+<ul>
+<li>Хосту нужны <b>IP-адрес</b> (уникальный адрес в сети), <b>маска подсети</b> (какая часть адреса — сеть), <b>шлюз по умолчанию</b> (default gateway — адрес маршрутизатора для выхода в другие сети) и адрес <b>DNS</b>-сервера (Domain Name System — переводит имена в IP). Шлюз обязан быть в той же подсети, что и хост.</li>
+<li>Настроить хост можно вручную (статически) или автоматически через <b>DHCP</b> (Dynamic Host Configuration Protocol — протокол автоматической настройки узлов). Посмотреть настройки в Windows: <code>ipconfig</code>, подробно с MAC-адресом — <code>ipconfig /all</code>.</li>
+<li>Коммутатору 2-го уровня IP для пересылки кадров не нужен: он работает по MAC-адресам. IP нужен <b>только для удалённого управления</b>, и задаётся на <b>SVI</b> (Switch Virtual Interface — виртуальный интерфейс коммутатора). SVI не привязан к физическому порту и по умолчанию связан с <b>VLAN 1</b> (Virtual LAN — виртуальная локальная сеть).</li>
+<li>Коммутатору 3-го уровня IP нужен ещё и чтобы работать <b>шлюзом по умолчанию</b> (маршрутизировать).</li>
+</ul>
+<pre>interface vlan 1
+ ip address 192.168.1.10 255.255.255.0
+ no shutdown                  ! без этого SVI будет administratively down
+exit
+ip default-gateway 192.168.1.1   ! чтобы коммутатор отвечал в другие сети</pre>
+
+<h4>Настройка SSH</h4>
+<pre>hostname SW1                         ! имя не должно быть по умолчанию
+ip domain-name lab.local             ! вместе с hostname даёт имя ключа
+crypto key generate rsa              ! RSA-ключи для шифрования, 1024 бит и больше
+username admin secret Str0ng!        ! локальная учётная запись
+ip ssh version 2                     ! глобальная команда
+line vty 0 15
+ login local                         ! проверять по локальным учёткам
+ transport input ssh                 ! Telnet запрещён</pre>
+<p><b>RSA</b> (Rivest–Shamir–Adleman) — алгоритм шифрования с открытым ключом. Без <code>ip domain-name</code> ключ не создать: его имя формируется как hostname.domain.</p>
+
+<h4>Проверка</h4>
+<ul>
+<li><code>show ip interface brief</code> — краткий список интерфейсов, их IP и состояние. Колонка <b>Status</b> — 1-й уровень (физическое подключение), <b>Protocol</b> — 2-й уровень.</li>
+<li><code>ping</code> — проверка связи с другим устройством.</li>
+</ul>
+<div class="key"><b>В тесте</b><ul><li>Вход через консоль в user EXEC требует пароль <code>line console</code>. Переход в privileged EXEC через Telnet требует <code>enable secret</code>, если он задан.</li><li>Защищённый шифрованный сеанс CLI даёт только SSH. Удалённое управление коммутатором требует IP на VLAN 1 (SVI).</li><li>Оболочка (shell) — посредник между пользователем и ядром.</li></ul></div>
 </article>
 
 <article class="mod" id="mod-3"><h3>3. Протоколы и модели <span class="en">Protocols and Models</span></h3>
+<p class="lead">Почему устройствам нужны общие правила общения, кто эти правила пишет и как работа сети раскладывается по уровням.</p>
+
+<h4>Правила общения</h4>
+<p>В любом общении есть <b>источник</b> (отправитель), <b>получатель</b> и <b>канал</b> (среда). <b>Протокол</b> — набор правил, по которым они общаются.</p>
+<div class="scroll"><table><thead><tr><th>Правило</th><th>Что определяет</th></tr></thead><tbody>
+<tr><td><b>Encoding</b> — кодирование</td><td>Преобразование информации в форму, пригодную для передачи: биты → сигналы (электрические, световые, радио). На приёме — декодирование.</td></tr>
+<tr><td><b>Formatting and encapsulation</b> — формат и инкапсуляция</td><td>Структура сообщения: какие поля и где лежат (адреса, данные, контроль ошибок)</td></tr>
+<tr><td><b>Message size</b> — размер сообщения</td><td>Большие сообщения делятся на части с ограничением размера (кадры)</td></tr>
+<tr><td><b>Timing</b> — тайминг</td><td><b>Flow control</b> (управление потоком: скорость передачи), <b>response timeout</b> (сколько ждать ответа), <b>access method</b> (когда можно передавать: CSMA/CD, CSMA/CA)</td></tr>
+<tr><td><b>Delivery options</b> — способы доставки</td><td><b>Unicast</b> — одному получателю, <b>multicast</b> — группе, <b>broadcast</b> — всем в сети</td></tr>
+</tbody></table></div>
+<p><b>Функции протоколов:</b> адресация (кто отправитель и получатель), надёжность (гарантия доставки), управление потоком, упорядочивание (sequencing), обнаружение ошибок, интерфейс для приложений.</p>
+
+<h4>Взаимодействие протоколов при открытии веб-страницы</h4>
+<div class="scroll"><table><thead><tr><th>Протокол</th><th>Расшифровка</th><th>Роль</th></tr></thead><tbody>
+<tr><td><b>HTTP</b></td><td>HyperText Transfer Protocol — протокол передачи гипертекста</td><td>Как браузер и веб-сервер обмениваются страницами</td></tr>
+<tr><td><b>TCP</b></td><td>Transmission Control Protocol — протокол управления передачей</td><td>Управляет диалогом: размер сегментов и скорость обмена между клиентом и сервером, надёжная доставка</td></tr>
+<tr><td><b>IP</b></td><td>Internet Protocol — межсетевой протокол</td><td>Адресует и доставляет пакеты от отправителя к получателю через сети</td></tr>
+<tr><td><b>Ethernet</b></td><td>Технология локальных сетей (IEEE 802.3)</td><td>Передаёт кадры по среде внутри одной сети</td></tr>
+</tbody></table></div>
+
+<h4>Стандарты: открытые и проприетарные</h4>
 <ul>
-<li><b>Правила связи:</b> кодирование (encoding — преобразование информации в форму, пригодную для передачи), формат и инкапсуляция, размер сообщения, тайминг (управление потоком, тайм-аут ответа), способ доставки: unicast (одному), multicast (группе), broadcast (всем).</li>
-<li><b>Взаимодействие протоколов при открытии веб-страницы:</b> HTTP → TCP (управляет размером сегментов и скоростью обмена между клиентом и сервером) → IP → Ethernet.</li>
-<li><b>Открытые стандарты</b> стимулируют конкуренцию и дают выбор. <b>Проприетарные протоколы</b> разработаны организацией, которая контролирует их описание и работу. Организации: IETF (RFC), IEEE (802.3 Ethernet, 802.11 Wi-Fi), ISO, IANA/ICANN, TIA/EIA.</li>
-<li><b>Зачем многоуровневая модель:</b> помогает разрабатывать протоколы, изменения на одном уровне не затрагивают другие, даёт общий язык и стимулирует конкуренцию.</li>
+<li><b>Открытый стандарт</b> доступен всем, поэтому оборудование разных производителей совместимо (interoperability). Это стимулирует конкуренцию и расширяет выбор.</li>
+<li><b>Проприетарный протокол</b> разработан организацией, которая контролирует его описание и работу. Часть из них потом открывают (например, EIGRP у Cisco).</li>
 </ul>
-<div class="scroll"><table><thead><tr><th>OSI</th><th>TCP/IP</th><th>Протоколы</th><th>PDU</th></tr></thead><tbody>
-<tr><td>7 Прикладной, 6 Представления, 5 Сеансовый</td><td>Application</td><td>HTTP, DNS, DHCP, SMTP, POP, IMAP, FTP, SSH, Telnet</td><td>данные</td></tr>
-<tr><td>4 Транспортный</td><td>Transport</td><td>TCP, UDP</td><td>сегмент</td></tr>
-<tr><td>3 Сетевой</td><td>Internet</td><td>IPv4, IPv6, ICMP</td><td>пакет</td></tr>
-<tr><td>2 Канальный, 1 Физический</td><td>Network Access</td><td>Ethernet, ARP, WLAN</td><td>кадр, биты</td></tr>
+<div class="scroll"><table><thead><tr><th>Организация</th><th>Расшифровка</th><th>За что отвечает</th></tr></thead><tbody>
+<tr><td><b>IETF</b></td><td>Internet Engineering Task Force — инженерный совет Интернета</td><td>Протоколы Интернета (TCP, IP, HTTP). Публикует <b>RFC</b> (Request for Comments) — документы, описывающие протокол, но не детали реализации.</td></tr>
+<tr><td><b>IEEE</b></td><td>Institute of Electrical and Electronics Engineers — институт инженеров электротехники и электроники</td><td>Стандарты локальных сетей: <b>802.3 — Ethernet</b>, <b>802.11 — Wi-Fi</b>, 802.15 — Bluetooth</td></tr>
+<tr><td><b>ISO</b></td><td>International Organization for Standardization — международная организация по стандартизации</td><td>Модель <b>OSI</b></td></tr>
+<tr><td><b>IANA</b></td><td>Internet Assigned Numbers Authority — администрация адресного пространства Интернета</td><td>Распределение IP-адресов, номеров портов, доменов верхнего уровня</td></tr>
+<tr><td><b>ICANN</b></td><td>Internet Corporation for Assigned Names and Numbers</td><td>Координирует IANA, систему доменных имён</td></tr>
+<tr><td><b>ISOC, IAB, IRTF</b></td><td>Internet Society, Internet Architecture Board, Internet Research Task Force</td><td>Развитие и архитектура Интернета, исследования</td></tr>
+<tr><td><b>TIA/EIA</b></td><td>Telecommunications Industry Association / Electronic Industries Alliance</td><td>Кабельные стандарты, разводка T568A и T568B</td></tr>
+<tr><td><b>ITU-T</b></td><td>International Telecommunication Union, сектор стандартизации</td><td>Стандарты телекоммуникаций (видео, DSL)</td></tr>
+</tbody></table></div>
+
+<h4>Модели OSI и TCP/IP</h4>
+<p><b>Зачем нужна многоуровневая модель:</b> помогает разрабатывать протоколы, потому что у каждого уровня своя задача; изменения на одном уровне не затрагивают другие; производители могут конкурировать на своём уровне; есть общий язык для описания сети и поиска неисправностей. Модель не ускоряет доставку и не устраняет ошибки.</p>
+<p><b>OSI</b> (Open Systems Interconnection — взаимодействие открытых систем) — эталонная модель из 7 уровней. <b>TCP/IP</b> — рабочая модель Интернета из 4 уровней.</p>
+<div class="scroll"><table><thead><tr><th>№</th><th>Уровень OSI</th><th>Задача</th><th>TCP/IP</th><th>PDU</th><th>Адрес</th><th>Примеры</th></tr></thead><tbody>
+<tr><td>7</td><td>Прикладной (Application)</td><td>Сервисы для приложений пользователя</td><td rowspan="3">Application</td><td rowspan="3">данные</td><td rowspan="3">—</td><td>HTTP, DNS, DHCP, FTP, SMTP</td></tr>
+<tr><td>6</td><td>Представления (Presentation)</td><td>Формат данных, <b>шифрование, сжатие</b></td><td>JPEG, MP3, TLS</td></tr>
+<tr><td>5</td><td>Сеансовый (Session)</td><td>Установление и ведение диалога</td><td>—</td></tr>
+<tr><td>4</td><td>Транспортный (Transport)</td><td>Сегментация, доставка между приложениями, надёжность</td><td>Transport</td><td><b>сегмент</b></td><td><b>порт</b></td><td>TCP, UDP</td></tr>
+<tr><td>3</td><td>Сетевой (Network)</td><td>Адресация и маршрутизация между сетями</td><td>Internet</td><td><b>пакет</b></td><td><b>IP</b></td><td>IPv4, IPv6, ICMP</td></tr>
+<tr><td>2</td><td>Канальный (Data Link)</td><td>Передача кадров внутри одной сети, доступ к среде</td><td rowspan="2">Network Access</td><td><b>кадр</b></td><td><b>MAC</b></td><td>Ethernet, ARP, PPP, Wi-Fi</td></tr>
+<tr><td>1</td><td>Физический (Physical)</td><td>Биты → сигналы, кабели, разъёмы</td><td><b>биты</b></td><td>—</td><td>кабели, радио</td></tr>
 </tbody></table></div>
 <ul>
-<li>По функциям совпадают <b>сетевой</b> (= Internet) и <b>транспортный</b> уровни OSI и TCP/IP.</li>
-<li><b>Сегментация</b> — деление потока данных на части перед передачей. <b>Инкапсуляция</b> при отправке идёт сверху вниз: сегменты передаются с транспортного уровня на межсетевой, пакеты — на уровень сетевого доступа.</li>
-<li><b>Адреса.</b> IP-адреса (L3) остаются от источника до получателя, без NAT они не меняются. MAC-адреса (L2) действуют только в своём сегменте и меняются на каждом маршрутизаторе. Если получатель в другой сети, кадр адресуется MAC шлюза по умолчанию.</li>
+<li>По функциям совпадают <b>сетевой</b> (= Internet) и <b>транспортный</b> уровни. Network Access = OSI 1 + 2, Application = OSI 5 + 6 + 7.</li>
+<li><b>PDU</b> (Protocol Data Unit — единица данных протокола) — то, как называются данные на каждом уровне.</li>
 </ul>
+
+<h4>Инкапсуляция</h4>
+<p>При отправке данные идут <b>сверху вниз</b>, и каждый уровень добавляет свой заголовок (<b>инкапсуляция</b>):</p>
+<pre>Данные (HTTP GET)
+  ↓ L4 + TCP-заголовок (порт источника 51000, порт назначения 80)  → СЕГМЕНТ
+  ↓ L3 + IP-заголовок (IP источника, IP назначения)               → ПАКЕТ
+  ↓ L2 + Ethernet-заголовок (MAC) и трейлер FCS                   → КАДР
+  ↓ L1 сигналы                                                    → БИТЫ</pre>
+<p>На приёме идёт <b>деинкапсуляция</b> снизу вверх: заголовки снимаются, и каждый уровень отдаёт данные нужному протоколу выше. <b>Сегментация</b> — деление потока данных на части: так несколько приложений могут передавать одновременно (<b>мультиплексирование</b>), а потерянную часть можно отправить повторно, не весь поток.</p>
+
+<h4>Адреса</h4>
 <ul>
-<li>RFC описывает протокол, но не детали его реализации: код у производителей разный, а совместимость сохраняется.</li>
-<li>Правило «тайминг» включает метод доступа: <b>CSMA/CD — это access method</b>, а не кодирование и не инкапсуляция.</li>
-<li>Шифрование и сжатие — уровень представления (6), а не сеансовый и не прикладной. Модель OSI не ускоряет доставку и не устраняет ошибки.</li>
+<li><b>Логический адрес 3-го уровня</b> — IP. Идентифицирует отправителя и конечного получателя, не меняется по пути (если нет NAT).</li>
+<li><b>Физический адрес 2-го уровня</b> — <b>MAC</b> (Media Access Control). Доставляет кадр от одного устройства к следующему в пределах одной сети; на каждом маршрутизаторе меняется.</li>
+<li>Если получатель в той же сети — MAC назначения у кадра принадлежит самому получателю. Если в другой — MAC <b>шлюза по умолчанию</b> (маршрутизатора).</li>
 </ul>
 <div class="scroll"><table><thead><tr><th>На каждом маршрутизаторе</th><th>Меняется?</th></tr></thead><tbody>
-<tr><td>MAC-адреса источника и назначения</td><td>да, кадр строится заново</td></tr>
-<tr><td>IP-адреса источника и назначения</td><td>нет (если нет NAT)</td></tr>
-<tr><td>Номера портов</td><td>нет</td></tr>
-<tr><td>TTL</td><td>уменьшается на 1</td></tr>
+<tr><td>MAC-адреса источника и назначения</td><td>Да, кадр строится заново</td></tr>
+<tr><td>IP-адреса источника и назначения</td><td>Нет (если нет NAT)</td></tr>
+<tr><td>Номера портов</td><td>Нет</td></tr>
+<tr><td>TTL</td><td>Уменьшается на 1</td></tr>
 </tbody></table></div>
-<div class="key"><b>В тесте</b><ul><li>Пакет от хоста до коммутатора за маршрутизаторами проходит только уровни Internet и Network Access.</li><li>На верхнем уровне TCP/IP работают DNS и POP. TCP и UDP — транспортные протоколы, IP — межсетевой, Ethernet — уровень сетевого доступа.</li></ul></div>
+<div class="key"><b>В тесте</b><ul><li>Пакет от хоста до коммутатора за маршрутизаторами использует только уровни Internet и Network Access.</li><li>На верхнем уровне TCP/IP работают DNS и POP. UDP и TCP — транспортные, IP — межсетевой, Ethernet — сетевого доступа.</li><li>За размер сегментов и скорость обмена между клиентом и сервером отвечает TCP. Маршрутизацию в TCP/IP выполняет уровень Internet.</li><li>CSMA/CD — это access method, правило тайминга.</li></ul></div>
 </article>
-
 <section class="gh" data-g="2"><h2>Модули 4–7</h2><button type="button" class="ghost" data-start="2">Мини-экзамен по модулям 4–7</button></section>
 
 <article class="mod" id="mod-4"><h3>4. Физический уровень <span class="en">Physical Layer</span></h3>
+<p class="lead">Как кадр превращается в сигналы и передаётся по меди, оптике или радио, и почему реальная скорость ниже заявленной.</p>
+
+<h4>Назначение и стандарты</h4>
+<p>Физический уровень получает от канального готовый кадр, кодирует его в сигналы и передаёт по среде. Подключение выполняет <b>NIC</b> (Network Interface Card — сетевой адаптер): проводной (Ethernet) или беспроводной (WLAN). Стандарты физического уровня пишут ISO, TIA/EIA, ITU-T, ANSI (American National Standards Institute) и IEEE. Они описывают четыре вида характеристик: <b>электрические</b> (напряжения, токи), <b>механические</b> (разъёмы, размеры), <b>функциональные</b> (назначение контактов) и <b>процедурные</b> (порядок действий).</p>
 <ul>
-<li><b>Полоса (bandwidth)</b> — сколько может передать среда. <b>Пропускная способность (throughput)</b> — сколько передаётся реально. Она ниже из-за объёма и типа трафика и задержки (latency), которую добавляет каждое устройство на пути.</li>
-<li><b>Помехи меди:</b> EMI и RFI (люминесцентные лампы, электродвигатели), crosstalk (перекрёстные помехи между парами), затухание (attenuation) на длине.</li>
-<li><b>UTP</b> защищён только скруткой пар — эффектом взаимной компенсации (<b>cancellation</b>), экрана у него нет. Против crosstalk пары противоположных цепей скручивают. Типичные причины деградации сигнала — плохая разделка (termination) и некачественный кабель или разъёмы.</li>
+<li><b>Компоненты:</b> физические (кабели, разъёмы, NIC), кодирование (encoding — представление битов в виде последовательности, например Manchester, 4B/5B) и сигнализация (signaling — как физически передаются 0 и 1: напряжение, импульсы света, радиоволны).</li>
 </ul>
-<div class="scroll"><table><thead><tr><th>Кабель</th><th>Когда используется</th></tr></thead><tbody>
-<tr><td>Straight-through (прямой)</td><td>Разные устройства: ПК — коммутатор, коммутатор — маршрутизатор</td></tr>
-<tr><td>Crossover (перекрёстный)</td><td>Одинаковые: коммутатор — коммутатор, ПК — ПК, ПК — маршрутизатор</td></tr>
-<tr><td>Rollover (консольный)</td><td>ПК — консольный порт Cisco</td></tr>
+
+<h4>Скорость: bandwidth, throughput, latency</h4>
+<div class="scroll"><table><thead><tr><th>Термин</th><th>Что это</th></tr></thead><tbody>
+<tr><td><b>Bandwidth</b> — полоса пропускания</td><td>Сколько бит в секунду может передать среда (теоретически). Единицы: bps (bit per second), Kbps (10<sup>3</sup>), Mbps (10<sup>6</sup>), Gbps (10<sup>9</sup>), Tbps.</td></tr>
+<tr><td><b>Throughput</b> — пропускная способность</td><td>Сколько бит реально передано за период времени. Всегда меньше bandwidth.</td></tr>
+<tr><td><b>Goodput</b> — полезная пропускная способность</td><td>Throughput минус служебные данные (заголовки, повторы): сколько полезных данных получило приложение</td></tr>
+<tr><td><b>Latency</b> — задержка</td><td>Время прохождения данных от точки до точки, включая обработку на каждом устройстве</td></tr>
+</tbody></table></div>
+<p><b>Почему throughput меньше bandwidth:</b> объём трафика в сети сейчас, тип трафика и задержка, которую создаёт каждое устройство на пути. Ещё влияют заголовки, полудуплекс и повторы при ошибках.</p>
+
+<h4>Медный кабель</h4>
+<div class="scroll"><table><thead><tr><th>Тип</th><th>Расшифровка</th><th>Устройство</th><th>Где применяется</th></tr></thead><tbody>
+<tr><td><b>UTP</b></td><td>Unshielded Twisted Pair — неэкранированная витая пара</td><td>4 пары скрученных проводов в цветной изоляции, разъём RJ-45, до <b>100 м</b></td><td>Основной кабель LAN</td></tr>
+<tr><td><b>STP</b></td><td>Shielded Twisted Pair — экранированная витая пара</td><td>Пары в фольге и общей оплётке; лучше защищена от помех, дороже, требует правильного заземления</td><td>Места с сильными помехами</td></tr>
+<tr><td><b>Coaxial</b> — коаксиальный</td><td>—</td><td>Центральный медный проводник, изоляция, экранирующая оплётка, внешняя оболочка</td><td>Кабельное ТВ и Интернет, антенны</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Оптика:</b> передаёт свет, на неё не влияют EMI и RFI, работает на больших расстояниях с большой полосой. Она дороже, хрупче и требует других навыков разделки и сварки; заземление ей не нужно. Single-mode — лазер, большие расстояния; multimode — светодиод, короче. Разъёмы ST, SC, LC.</li>
-<li><b>Беспроводные технологии:</b> Wi-Fi (802.11), Bluetooth, WiMAX, <b>Zigbee</b> — низкое энергопотребление и низкая скорость, популярен в IoT.</li>
-<li>Искажённый сигнал сетевой карты — это проблема <b>физического</b> уровня.</li>
+<li><b>Помехи меди:</b>
+  <ul>
+  <li><b>EMI</b> (ElectroMagnetic Interference) — электромагнитные помехи от двигателей и люминесцентных ламп;</li>
+  <li><b>RFI</b> (Radio Frequency Interference) — радиочастотные помехи от передатчиков;</li>
+  <li><b>crosstalk</b> (перекрёстные помехи) — наводки от соседних пар;</li>
+  <li><b>attenuation</b> (затухание) — ослабление сигнала с расстоянием.</li>
+  </ul></li>
+<li><b>Почему пары скручены:</b> в проводах пары ток течёт навстречу, их магнитные поля взаимно гасятся. Это <b>cancellation</b> (компенсация), и она снижает crosstalk. Число витков у пар разное. Экрана у UTP нет.</li>
+<li><b>Причины деградации сигнала UTP:</b> неправильная разделка (termination — раскрученный конец), некачественный кабель или разъёмы.</li>
+<li><b>RJ-45</b> (Registered Jack 45) — 8-контактный разъём витой пары. Категории кабеля: Cat5e, Cat6, Cat6a — чем выше, тем больше скорость и защита от помех.</li>
 </ul>
+
+<h4>Прямой, перекрёстный и консольный кабели</h4>
+<p>ПК и маршрутизатор передают на контактах 1–2 и принимают на 3–6 (<b>MDI</b>, Medium Dependent Interface). Коммутатор наоборот: передаёт на 3–6 и принимает на 1–2 (<b>MDIX</b>, MDI crossover). Передача одной стороны должна попасть на приём другой.</p>
+<div class="scroll"><table><thead><tr><th>Кабель</th><th>Обжим</th><th>Соединяет</th></tr></thead><tbody>
+<tr><td><b>Straight-through</b> — прямой</td><td>Одинаковый стандарт на обоих концах (T568A–T568A или T568B–T568B)</td><td>Разные: ПК — коммутатор, коммутатор — маршрутизатор</td></tr>
+<tr><td><b>Crossover</b> — перекрёстный</td><td>T568A с одной стороны, T568B с другой</td><td>Одинаковые: коммутатор — коммутатор, ПК — ПК, ПК — маршрутизатор, маршрутизатор — маршрутизатор</td></tr>
+<tr><td><b>Rollover</b> — консольный</td><td>Проприетарный Cisco</td><td>ПК (через USB или COM) — консольный порт устройства</td></tr>
+</tbody></table></div>
+<p><b>Auto-MDIX</b> — функция порта, которая сама определяет тип кабеля и переворачивает пары. На современных устройствах включена по умолчанию, поэтому работает любой кабель.</p>
+
+<h4>Оптоволокно</h4>
+<p>Передаёт данные импульсами <b>света</b> по стеклянной нити. Слои: ядро (core), оболочка (cladding — отражает свет обратно в ядро), буфер (buffer), упрочняющий слой, внешняя оболочка (jacket).</p>
+<div class="scroll"><table><thead><tr><th></th><th><b>SMF</b> — Single-Mode Fiber, одномодовое</th><th><b>MMF</b> — Multimode Fiber, многомодовое</th></tr></thead><tbody>
+<tr><td>Ядро</td><td>Очень тонкое (около 9 мкм), один луч</td><td>Толще (50–62,5 мкм), много лучей</td></tr>
+<tr><td>Источник света</td><td><b>Лазер</b></td><td><b>LED</b> (Light-Emitting Diode — светодиод) или VCSEL (лазерный диод)</td></tr>
+<tr><td>Расстояние</td><td>Десятки и сотни километров</td><td>До 550 м – 2 км</td></tr>
+<tr><td>Применение</td><td>WAN, магистрали провайдеров, кампусы</td><td>LAN, магистраль внутри здания</td></tr>
+<tr><td>Цена</td><td>Дороже</td><td>Дешевле</td></tr>
+</tbody></table></div>
 <ul>
-<li>Стандарты физического уровня описывают электрические, механические, функциональные и процедурные характеристики. Сегмент UTP — <b>до 100 м</b>.</li>
-<li><b>Почему кабели разные:</b> ПК и маршрутизатор передают на контактах 1–2 и принимают на 3–6, а коммутатор — наоборот. Straight-through соединяет устройства с разной распиновкой, crossover — с одинаковой. T568A и T568B: прямой кабель обжат одинаково с обоих концов, перекрёстный — A с одного конца и B с другого. <b>Auto-MDIX</b> сам подстраивает порт под любой кабель.</li>
-<li>STP имеет экран (фольга или оплётка) и требует заземления. Коаксиал используется для кабельного ТВ и Интернета.</li>
-<li><b>Single-mode</b>: тонкое ядро, лазер, десятки километров (WAN, магистрали). <b>Multimode</b>: толще, светодиод или VCSEL, до примерно 2 км (LAN). Вариант «LED для одномодового, лазер для многомодового» — ловушка. Оптика не проводит ток и полностью невосприимчива к EMI и RFI.</li>
-<li><b>Проверка:</b> кабельный тестер для UTP проверяет разводку (wire map), длину, обрывы и замыкания; для оптики используют OTDR.</li>
-<li><b>Безопасность:</b> оборудование заземляют, чтобы неисправное устройство не вынесло опасное напряжение на корпус или соседнее оборудование. Горючая изоляция кабелей опасна при пожаре.</li>
-<li>Wi-Fi работает в полудуплексе с CSMA/CA. Стандарты 802.15 — это WPAN (Bluetooth, Zigbee), 802.16 — WiMAX.</li>
+<li><b>Оптика против меди.</b> Оптика не проводит ток, полностью невосприимчива к EMI и RFI, затухание мало, расстояния большие, полоса огромная. Минусы: дороже, хрупче, нужны другие навыки разделки и сварки. Заземлять оптику не нужно.</li>
+<li><b>Разъёмы:</b> <b>ST</b> (Straight Tip, байонетный), <b>SC</b> (Subscriber Connector, защёлка), <b>LC</b> (Lucent Connector, маленький, популярный). Обычно используются два волокна: одно на передачу, другое на приём.</li>
+<li><b>Проверка:</b> медь проверяют кабельным тестером (разводка — wire map, длина, обрывы, замыкания), оптику — <b>OTDR</b> (Optical Time-Domain Reflectometer — оптический рефлектометр).</li>
 </ul>
+
+<h4>Беспроводная среда</h4>
+<div class="scroll"><table><thead><tr><th>Стандарт</th><th>Название</th><th>Назначение</th></tr></thead><tbody>
+<tr><td>IEEE 802.11</td><td><b>Wi-Fi</b> (WLAN)</td><td>Беспроводная локальная сеть; доступ CSMA/CA</td></tr>
+<tr><td>IEEE 802.15</td><td><b>Bluetooth</b> (WPAN — Wireless Personal Area Network)</td><td>Связь устройств на 1–100 м</td></tr>
+<tr><td>IEEE 802.16</td><td><b>WiMAX</b> (Worldwide Interoperability for Microwave Access)</td><td>Беспроводной широкополосный доступ на большие расстояния</td></tr>
+<tr><td>IEEE 802.15.4</td><td><b>Zigbee</b></td><td>Низкое энергопотребление и низкая скорость — датчики и устройства IoT (Internet of Things, Интернет вещей)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Компоненты WLAN:</b> беспроводная точка доступа (<b>WAP</b>, Wireless Access Point) и беспроводные NIC в хостах.</li>
+<li><b>Проблемы радио:</b> ограниченная зона покрытия, помехи (микроволновки, радиотелефоны), безопасность (радиосигнал можно перехватить), общая среда в полудуплексе.</li>
+<li><b>Безопасность людей:</b> оборудование заземляют, чтобы неисправное устройство не вынесло опасное напряжение на корпус или соседнее оборудование. Горючая изоляция кабелей опасна при пожаре.</li>
+</ul>
+<div class="key"><b>В тесте</b><ul><li>Помехи от ламп и электрооборудования — EMI и RFI. Перекрёстные помехи, затухание и длина кабеля в этом сценарии не причина.</li><li>Типичные проблемы UTP — плохая разделка и некачественный кабель или разъёмы. «Экранирование», «кабель-канал» и «потеря света» к UTP не относятся.</li><li>Искажённый сигнал сетевой карты — ошибка физического уровня. Zigbee — для IoT.</li></ul></div>
 </article>
 
 <article class="mod" id="mod-5"><h3>5. Системы счисления <span class="en">Number Systems</span></h3>
-<p>Веса битов в октете: <b>128 64 32 16 8 4 2 1</b>. Пример: 11001011 = 128 + 64 + 8 + 2 + 1 = 203. Адрес 11001011.00000000.01110001.11010011 = 203.0.113.211.</p>
-<p>Одна шестнадцатеричная цифра — это 4 бита: 0xCA = C (1100) + A (1010) = 11001010. Адреса IPv6 и MAC записываются в hex.</p>
-<div class="scroll"><table class="hex"><tbody><tr><td>0 0000</td><td>1 0001</td><td>2 0010</td><td>3 0011</td><td>4 0100</td><td>5 0101</td><td>6 0110</td><td>7 0111</td></tr><tr><td>8 1000</td><td>9 1001</td><td>A 1010</td><td>B 1011</td><td>C 1100</td><td>D 1101</td><td>E 1110</td><td>F 1111</td></tr></tbody></table></div>
+<p class="lead">Компьютер хранит всё в двоичном виде, IPv4 записывают в десятичном, а MAC и IPv6 — в шестнадцатеричном. Без переводов между ними не решить задачи на подсети.</p>
+<div class="scroll"><table><thead><tr><th>Система</th><th>Основание</th><th>Цифры</th><th>Где используется</th></tr></thead><tbody>
+<tr><td>Двоичная (binary)</td><td>2</td><td>0, 1</td><td>Реальное представление данных, маски, операция AND</td></tr>
+<tr><td>Десятичная (decimal)</td><td>10</td><td>0–9</td><td>Запись IPv4: 192.168.1.1 (dotted decimal — точечно-десятичная)</td></tr>
+<tr><td>Шестнадцатеричная (hexadecimal, hex)</td><td>16</td><td>0–9, A–F</td><td>MAC-адреса и IPv6; часто помечается префиксом 0x</td></tr>
+</tbody></table></div>
+<h4>Двоичная ↔ десятичная</h4>
+<p>Октет — 8 бит. Веса позиций слева направо: <b>128 64 32 16 8 4 2 1</b> (это 2<sup>7</sup> … 2<sup>0</sup>). Октет может быть от 0 до 255.</p>
 <ul>
-<li><b>Длины адресов:</b> IPv4 — 32 бита; MAC — 48 бит, то есть 12 hex-цифр; IPv6 — 128 бит, то есть 32 hex-цифры. Группа IPv6 (хекстет) — <b>16 бит</b>, одна hex-цифра — 4 бита.</li>
-<li><b>Значения маски в октете:</b> 128, 192, 224, 240, 248, 252, 254, 255 (единиц слева: 1…8).</li>
-<li>0xCA = 11001010 = 202 в десятичной системе.</li>
+<li><b>Из двоичной в десятичную:</b> сложите веса позиций, где стоит 1. 11001011 = 128 + 64 + 8 + 2 + 1 = 203; 11010011 = 211. Адрес 11001011.00000000.01110001.11010011 = 203.0.113.211.</li>
+<li><b>Из десятичной в двоичную:</b> идите слева направо и вычитайте вес, если он помещается (ставьте 1), иначе ставьте 0. 168 = 128 + 32 + 8 → 10101000.</li>
 </ul>
+<h4>Шестнадцатеричная</h4>
+<p>Одна hex-цифра — ровно <b>4 бита</b> (ниббл), две — 1 байт. Поэтому переводят по четвёркам: 0xCA = C (1100) + A (1010) = 11001010 = 202.</p>
+<div class="scroll"><table class="hex"><tbody><tr><td>0 = 0000</td><td>1 = 0001</td><td>2 = 0010</td><td>3 = 0011</td><td>4 = 0100</td><td>5 = 0101</td><td>6 = 0110</td><td>7 = 0111</td></tr><tr><td>8 = 1000</td><td>9 = 1001</td><td>A = 1010 (10)</td><td>B = 1011 (11)</td><td>C = 1100 (12)</td><td>D = 1101 (13)</td><td>E = 1110 (14)</td><td>F = 1111 (15)</td></tr></tbody></table></div>
+<h4>Длины адресов и маски</h4>
+<div class="scroll"><table><thead><tr><th>Адрес</th><th>Бит</th><th>Запись</th></tr></thead><tbody>
+<tr><td>IPv4</td><td>32</td><td>4 октета по 8 бит в десятичной записи</td></tr>
+<tr><td>MAC</td><td>48</td><td>12 hex-цифр (6 байт)</td></tr>
+<tr><td>IPv6</td><td>128</td><td>32 hex-цифры, 8 групп (хекстетов) по 16 бит</td></tr>
+</tbody></table></div>
+<p><b>Значения октета маски</b> (единицы идут слева подряд): 10000000 = 128, 11000000 = 192, 11100000 = 224, 11110000 = 240, 11111000 = 248, 11111100 = 252, 11111110 = 254, 11111111 = 255.</p>
 </article>
 
 <article class="mod" id="mod-6"><h3>6. Канальный уровень <span class="en">Data Link Layer</span></h3>
-<div class="scroll"><table><thead><tr><th>Подуровень</th><th>Что делает</th></tr></thead><tbody>
-<tr><td>LLC (802.2)</td><td>Связывает сетевое ПО верхних уровней с аппаратурой NIC. Добавляет в кадр управляющую информацию о протоколе, поэтому IPv4 и IPv6 могут использовать одну среду.</td></tr>
-<tr><td>MAC (802.3)</td><td>Инкапсуляция: разграничение кадров, адресация, обнаружение ошибок (CRC). Управление доступом к среде: CSMA/CD в устаревших разделяемых полудуплексных средах. Объединяет потоки разных технологий, например 10 Gigabit Ethernet по оптике и 1 Gigabit Ethernet по меди.</td></tr>
+<p class="lead">Как данные передаются между соседними устройствами в одной среде: формирование кадров, адресация по MAC, доступ к среде и обнаружение ошибок.</p>
+<p>Канальный уровень отвечает за обмен <b>между соседними узлами</b> (node-to-node) в пределах одной сети. Сетевой уровень доставляет пакет «от хоста к хосту через все сети», а канальный — «до следующего устройства». Каждый маршрутизатор снимает кадр и строит новый для следующего участка.</p>
+<h4>Два подуровня (IEEE 802)</h4>
+<div class="scroll"><table><thead><tr><th>Подуровень</th><th>Расшифровка</th><th>Что делает</th></tr></thead><tbody>
+<tr><td><b>LLC</b> (IEEE 802.2)</td><td>Logical Link Control — управление логическим каналом</td><td>Связывает сетевое ПО верхних уровней с аппаратурой NIC. Помещает в кадр информацию о протоколе 3-го уровня, поэтому IPv4 и IPv6 могут использовать один интерфейс и одну среду.</td></tr>
+<tr><td><b>MAC</b> (IEEE 802.3, 802.11)</td><td>Media Access Control — управление доступом к среде</td><td>Инкапсуляция: разграничение кадров, адресация, обнаружение ошибок. Управление доступом к среде: CSMA/CD в полудуплексе. Объединение потоков разных технологий, например 10 Gigabit Ethernet по оптике и 1 Gigabit Ethernet по меди.</td></tr>
 </tbody></table></div>
+<p>Зачем делить на подуровни: LLC одинаков для всех технологий, а MAC свой для Ethernet, Wi-Fi и других. Поэтому один и тот же IP работает поверх любой среды.</p>
+
+<h4>Топологии</h4>
 <ul>
-<li><b>Три функции инкапсуляции L2:</b> адресация канального уровня, обнаружение ошибок через CRC, разграничение битов в кадры. Кадр = заголовок + данные + трейлер (FCS).</li>
-<li><b>Топологии WAN:</b> point-to-point, hub-and-spoke, full mesh, <b>partial mesh</b> (высокая доступность, но соединены некоторые, а не все площадки). <b>LAN:</b> star, extended star, bus, ring.</li>
-<li><b>Дуплекс:</b> simplex — только в одну сторону; <b>half-duplex</b> — в обе стороны, но в каждый момент только в одну; full-duplex — в обе стороны одновременно.</li>
-<li><b>Доступ к среде.</b> С конкуренцией (contention): <b>CSMA/CD</b> — классический Ethernet с логической топологией «общая шина», коллизии обнаруживаются; <b>CSMA/CA</b> — Wi-Fi, коллизий стараются избежать. С контролем: token passing.</li>
+<li><b>Физическая топология</b> — как устройства соединены кабелями. <b>Логическая</b> — как кадры передаются между узлами.</li>
+<li><b>WAN:</b> point-to-point (два узла напрямую); hub-and-spoke («звезда»: центральный узел и филиалы); <b>full mesh</b> (каждый с каждым — максимальная надёжность, дорого); <b>partial mesh</b> (часть узлов связана со многими — высокая доступность, но соединены не все).</li>
+<li><b>LAN:</b> star (звезда — все к коммутатору, основная сегодня), extended star (несколько звёзд), устаревшие bus (шина) и ring (кольцо).</li>
 </ul>
+
+<h4>Дуплекс</h4>
+<div class="scroll"><table><thead><tr><th>Режим</th><th>Как передаются данные</th><th>Пример</th></tr></thead><tbody>
+<tr><td>Simplex — симплекс</td><td>Только в одну сторону</td><td>Телевещание</td></tr>
+<tr><td><b>Half-duplex</b> — полудуплекс</td><td>В обе стороны, но в каждый момент только в одну</td><td>Рация, Wi-Fi, старые концентраторы (hub)</td></tr>
+<tr><td><b>Full-duplex</b> — полный дуплекс</td><td>В обе стороны одновременно; коллизий нет</td><td>Телефон, порт коммутатора</td></tr>
+</tbody></table></div>
+
+<h4>Доступ к среде</h4>
+<div class="scroll"><table><thead><tr><th>Метод</th><th>Расшифровка</th><th>Как работает</th><th>Где</th></tr></thead><tbody>
+<tr><td><b>CSMA/CD</b></td><td>Carrier Sense Multiple Access with Collision Detection — множественный доступ с контролем несущей и <b>обнаружением</b> коллизий</td><td>Слушает среду и передаёт, если она свободна. При коллизии отправляет jam-сигнал, ждёт случайное время (backoff) и повторяет. Логическая топология «общая шина».</td><td>Классический Ethernet в полудуплексе</td></tr>
+<tr><td><b>CSMA/CA</b></td><td>… with Collision <b>Avoidance</b> — с <b>предотвращением</b> коллизий</td><td>Коллизию в радио обнаружить нельзя (передатчик не слышит чужой сигнал), поэтому её стараются избежать: резервирование времени, подтверждения</td><td>Wi-Fi</td></tr>
+<tr><td>Controlled — контролируемый</td><td>Например, token passing — передача маркера</td><td>Передаёт только тот, у кого маркер</td><td>Устаревшие Token Ring, FDDI</td></tr>
+</tbody></table></div>
+<p>В современной коммутируемой сети полный дуплекс и по одному устройству на порт, поэтому коллизий нет и CSMA/CD не нужен.</p>
+
+<h4>Кадр</h4>
+<pre>[ Заголовок ]                   [ Данные ]   [ Трейлер ]
+начало кадра, адреса, тип,      пакет L3     FCS — обнаружение ошибок
+управляющая информация</pre>
 <ul>
-<li>Канальный уровень отвечает за обмен между соседними узлами в одной среде (node-to-node). Ошибки он только <b>обнаруживает</b> по FCS и отбрасывает кадр, но не исправляет; повтором занимаются верхние уровни (TCP). Трейлер кадра — это FCS для обнаружения ошибок.</li>
-<li><b>Форматы кадров:</b> Ethernet; PPP (Flag, Address, Control, Protocol, Data, FCS) — для WAN «точка-точка»; 802.11 — до четырёх адресных полей, потому что среда общая.</li>
-<li>CSMA/CD при коллизии отправляет jam-сигнал и ждёт случайное время (backoff). В полнодуплексной коммутируемой сети коллизий нет.</li>
+<li><b>Три функции инкапсуляции L2:</b> разграничение групп битов в кадры (framing), адресация канального уровня, обнаружение ошибок с помощью CRC.</li>
+<li><b>FCS</b> (Frame Check Sequence — проверочная последовательность кадра) хранит <b>CRC</b> (Cyclic Redundancy Check — циклический избыточный код). Получатель пересчитывает CRC; если не совпало, кадр <b>отбрасывается</b>. Канальный уровень ошибки обнаруживает, но не исправляет: повтором занимаются верхние уровни (TCP).</li>
+<li><b>Форматы кадров:</b> Ethernet; 802.11 (Wi-Fi) — до четырёх адресных полей, потому что среда общая; <b>PPP</b> (Point-to-Point Protocol: Flag, Address, Control, Protocol, Data, FCS) и <b>HDLC</b> (High-Level Data Link Control) — для последовательных WAN-каналов «точка-точка».</li>
 </ul>
+<div class="key"><b>В тесте</b><ul><li>Функции LLC — связь с верхними уровнями, работа IPv4 и IPv6 на одной среде, добавление управляющей информации. Функции MAC — CSMA/CD и объединение потоков 10GbE и 1GbE.</li><li>Полудуплекс — в обе стороны, но не одновременно. CSMA/CD — шина, CSMA/CA — Wi-Fi. Partial mesh — высокая доступность, но соединены не все площадки.</li></ul></div>
 </article>
 
 <article class="mod" id="mod-7"><h3>7. Коммутация Ethernet <span class="en">Ethernet Switching</span></h3>
-<ul>
-<li><b>Кадр Ethernet</b> — от 64 до 1518 байт: MAC назначения (6), MAC источника (6), Type (2), данные (46–1500), FCS (4). Кадр меньше 64 байт — это runt (фрагмент коллизии), он отбрасывается.</li>
-<li><b>MAC-адрес:</b> 48 бит, 12 hex-цифр, первые 24 бита — OUI производителя. Он глобально уникален и прошит в NIC. Broadcast — FF-FF-FF-FF-FF-FF, multicast IPv4 начинается с 01-00-5E. Хост отбрасывает кадр с чужим MAC назначения.</li>
-<li><b>Как работает коммутатор:</b> по <b>MAC источника</b> строит таблицу MAC-адресов, по <b>MAC назначения</b> пересылает кадр. Broadcast и неизвестный адрес назначения рассылаются (flood) во все порты, кроме входного.</li>
-</ul>
-<div class="scroll"><table><thead><tr><th>Метод</th><th>Суть</th></tr></thead><tbody>
-<tr><td>Store-and-forward</td><td>Принимает кадр целиком и проверяет CRC. Нужен для QoS и разной скорости портов. На него коммутатор переходит, если на порту превышен порог ошибок.</td></tr>
-<tr><td>Cut-through: fast-forward</td><td>Пересылает сразу после MAC назначения — наименьшая задержка.</td></tr>
-<tr><td>Cut-through: fragment-free</td><td>Пересылает после первых 64 байт, отсекает фрагменты коллизий.</td></tr>
+<p class="lead">Как устроены MAC-адрес и кадр Ethernet и как коммутатор решает, куда отправить кадр.</p>
+
+<h4>Кадр Ethernet</h4>
+<div class="scroll"><table class="num"><thead><tr><th>Поле</th><th>Байт</th><th>Назначение</th></tr></thead><tbody>
+<tr><td>Preamble + <b>SFD</b> (Start Frame Delimiter)</td><td>8</td><td>Синхронизация и отметка начала кадра</td></tr>
+<tr><td>Destination MAC</td><td>6</td><td>Кому</td></tr>
+<tr><td>Source MAC</td><td>6</td><td>От кого</td></tr>
+<tr><td>Type / Length (EtherType)</td><td>2</td><td>Какой протокол внутри: 0x0800 — IPv4, 0x86DD — IPv6, 0x0806 — ARP</td></tr>
+<tr><td>Data</td><td>46–1500</td><td>Пакет; если данных меньше 46 байт, добавляется заполнение (padding)</td></tr>
+<tr><td>FCS</td><td>4</td><td>CRC для обнаружения ошибок</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Асимметричная коммутация</b> (порты разной скорости) требует буферизации в памяти. Порты одинаковой скорости даже с асимметричным трафиком работают как обычно.</li>
-<li>Несовпадение дуплекса (duplex mismatch) ищут командой <code>show interfaces</code>: она показывает детали 1-го и 2-го уровней порта.</li>
-<li>Узнать MAC: <code>ipconfig /all</code> — свой адрес, <code>arp -a</code> — адреса соседей.</li>
+<li>Размер кадра без преамбулы — <b>64–1518 байт</b>. Кадр меньше 64 байт — <b>runt</b> (фрагмент после коллизии), он отбрасывается. Больше 1518 — jumbo или baby giant, обычно тоже отбрасывается.</li>
+<li><b>MTU</b> (Maximum Transmission Unit — максимальный размер пакета) для Ethernet — 1500 байт.</li>
 </ul>
+
+<h4>MAC-адрес</h4>
 <ul>
-<li>MAC-адрес плоский (не иерархический) и не маршрутизируется. Если перенести ПК в другую сеть, IP сменится, а MAC останется прежним. У unicast-адреса младший бит первого байта равен 0.</li>
-<li><b>Multicast IPv4 → MAC:</b> 01-00-5E, затем бит 0 и <b>младшие 23 бита</b> номера группы. Группа занимает 28 бит, поэтому 5 бит теряются и 32 группы делят один MAC. Multicast IPv6 → MAC: 33-33 и последние 32 бита адреса.</li>
-<li><b>Поле Type:</b> 0x0800 — IPv4, 0x86DD — IPv6, 0x0806 — ARP. Если данных меньше 46 байт, кадр дополняется (padding).</li>
-<li>Запись в MAC-таблице устаревает (по умолчанию через 300 с). Если адресат находится за тем же портом, откуда пришёл кадр, кадр отфильтровывается. На порту к соседнему коммутатору видны MAC всех устройств за ним.</li>
-<li>Команды: <code>show mac address-table</code>, на порту — <code>duplex</code>, <code>speed</code>, <code>mdix auto</code>. Несовпадение дуплекса даёт поздние коллизии и CRC-ошибки.</li>
+<li>48 бит = 12 hex-цифр, например 00-60-2F-3A-07-BC. Первые 24 бита — <b>OUI</b> (Organizationally Unique Identifier — код производителя от IEEE), последние 24 — номер устройства у производителя.</li>
+<li>Прошит в NIC (<b>BIA</b>, Burned-In Address), поэтому глобально уникален. Адрес <b>плоский</b>: по нему нельзя понять, где находится устройство, и он не маршрутизируется. Если перенести ПК в другую сеть, IP сменится, а MAC — нет.</li>
+<li>Хост, получивший кадр с чужим MAC назначения, просто его <b>отбрасывает</b> (кроме broadcast и multicast-групп, на которые он подписан).</li>
 </ul>
+<div class="scroll"><table><thead><tr><th>Тип</th><th>Адрес назначения</th><th>Кому</th></tr></thead><tbody>
+<tr><td><b>Unicast</b></td><td>MAC конкретного устройства (младший бит первого байта = 0)</td><td>Одному</td></tr>
+<tr><td><b>Broadcast</b></td><td>FF-FF-FF-FF-FF-FF</td><td>Всем в сети (например, ARP-запрос, DHCP Discover)</td></tr>
+<tr><td><b>Multicast IPv4</b></td><td>01-00-5E + бит 0 + <b>младшие 23 бита</b> номера группы</td><td>Группе. Группа занимает 28 бит, поэтому 5 бит теряются и 32 группы делят один MAC.</td></tr>
+<tr><td><b>Multicast IPv6</b></td><td>33-33 + последние 32 бита IPv6-адреса</td><td>Группе</td></tr>
+</tbody></table></div>
+
+<h4>Как работает коммутатор</h4>
+<p>Коммутатор ведёт <b>таблицу MAC-адресов</b> (MAC address table, или CAM — Content Addressable Memory): какой MAC за каким портом.</p>
+<div class="scroll"><table><thead><tr><th>Действие</th><th>По чему</th><th>Что происходит</th></tr></thead><tbody>
+<tr><td><b>Learn</b> — изучение</td><td>MAC <b>источника</b></td><td>Записывает «MAC → порт», на котором пришёл кадр; запись устаревает через 300 с без трафика</td></tr>
+<tr><td><b>Forward</b> — пересылка</td><td>MAC <b>назначения</b> есть в таблице</td><td>Отправляет только в нужный порт</td></tr>
+<tr><td><b>Flood</b> — рассылка</td><td>MAC назначения неизвестен, broadcast или multicast</td><td>Во все порты, <b>кроме входного</b></td></tr>
+<tr><td><b>Filter</b> — фильтрация</td><td>Адресат за тем же портом, откуда пришёл кадр</td><td>Кадр не пересылается</td></tr>
+</tbody></table></div>
+<p>На порту, к которому подключён другой коммутатор, видны MAC всех устройств за ним: их кадры приходят через этот порт.</p>
+
+<h4>Методы коммутации</h4>
+<div class="scroll"><table><thead><tr><th>Метод</th><th>Сколько читает до пересылки</th><th>Проверка ошибок</th><th>Задержка</th></tr></thead><tbody>
+<tr><td><b>Store-and-forward</b> — с накоплением</td><td>Весь кадр</td><td>Да, CRC по FCS: битые кадры отбрасываются</td><td>Наибольшая</td></tr>
+<tr><td><b>Cut-through: fast-forward</b> — сквозная, быстрая</td><td>Только MAC назначения</td><td>Нет</td><td><b>Наименьшая</b></td></tr>
+<tr><td><b>Cut-through: fragment-free</b> — без фрагментов</td><td>Первые 64 байта</td><td>Отсекает фрагменты коллизий</td><td>Средняя</td></tr>
+</tbody></table></div>
+<ul>
+<li>Store-and-forward нужен для <b>QoS</b> (чтобы классифицировать трафик, надо видеть кадр целиком) и для портов разной скорости. Если на порту превышен порог ошибок, коммутатор с cut-through переходит в store-and-forward.</li>
+<li><b>Буферизация:</b> port-based (очередь на каждом порту) или shared memory (общая память). Асимметричная коммутация (порты разной скорости) требует буферизации; при одинаковой скорости портов кадры коммутируются как обычно.</li>
+</ul>
+
+<h4>Дуплекс, скорость и диагностика</h4>
+<pre>interface fa0/1
+ duplex full       ! full / half / auto
+ speed 100         ! 10 / 100 / 1000 / auto
+ mdix auto         ! автоопределение типа кабеля</pre>
+<ul>
+<li><b>Autonegotiation</b> — порты сами договариваются о скорости и дуплексе. Несовпадение дуплекса (duplex mismatch: одна сторона full, другая half) даёт поздние коллизии, CRC-ошибки и низкую скорость.</li>
+<li><code>show interfaces</code> — детали 1-го и 2-го уровней: дуплекс, скорость, ошибки, коллизии. <code>show mac address-table</code> — таблица MAC-адресов.</li>
+<li>Узнать MAC в Windows: <code>ipconfig /all</code> — свой адрес, <code>arp -a</code> — адреса соседей.</li>
+</ul>
+<div class="key"><b>В тесте</b><ul><li>Таблица MAC строится по MAC источника, пересылка — по MAC назначения. Broadcast и неизвестный адрес рассылаются во все порты, кроме входного.</li><li>Кадр 60 байт — отбросить. Наименьшая задержка — у fast-forward, проверка CRC — у store-and-forward. Fast-forward и fragment-free — разновидности cut-through.</li><li>MAC — 12 hex-цифр, глобально уникален. Он не маршрутизируется и не иерархичен.</li></ul></div>
 </article>
 <section class="gh" data-g="3"><h2>Модули 8–10</h2><button type="button" class="ghost" data-start="3">Мини-экзамен по модулям 8–10</button></section>
 
 <article class="mod" id="mod-8"><h3>8. Сетевой уровень <span class="en">Network Layer</span></h3>
-<p><b>Функции:</b> адресация узлов, инкапсуляция PDU транспортного уровня, <b>маршрутизация</b> (главная задача уровня), деинкапсуляция. Сетевой адрес получателя лежит в <b>заголовке пакета сетевого уровня</b>. IP-адрес идентифицирует <b>узел в составной сети</b>.</p>
+<p class="lead">Как IP доставляет пакеты от хоста к хосту через разные сети и как хост и маршрутизатор решают, куда отправить пакет.</p>
+<p><b>Четыре функции сетевого уровня:</b></p>
+<ol>
+<li><b>Адресация</b> оконечных устройств: у каждого свой IP-адрес. Он идентифицирует узел в составной сети.</li>
+<li><b>Инкапсуляция</b>: к сегменту транспортного уровня добавляется IP-заголовок.</li>
+<li><b>Маршрутизация</b> (главная задача уровня): выбор пути к сети назначения.</li>
+<li><b>Деинкапсуляция</b> у получателя.</li>
+</ol>
+<p>Сетевой адрес получателя лежит в <b>заголовке пакета сетевого уровня</b>. Протоколы уровня: IPv4, IPv6 и вспомогательные ICMP, протоколы маршрутизации.</p>
+
+<h4>Свойства IP</h4>
+<div class="scroll"><table><thead><tr><th>Свойство</th><th>Что значит</th><th>Почему так сделано</th></tr></thead><tbody>
+<tr><td><b>Connectionless</b> — без установления соединения</td><td>Пакет отправляется сразу, без предварительного договора с получателем</td><td>Быстро, меньше накладных расходов</td></tr>
+<tr><td><b>Best effort</b> — «по возможности» (ненадёжный)</td><td>Не гарантирует доставку, не повторяет потерянное и не упорядочивает пакеты</td><td>Простота; надёжность при необходимости даёт TCP</td></tr>
+<tr><td><b>Media independent</b> — независим от среды</td><td>Работает поверх меди, оптики и радио</td><td>Но учитывает MTU среды: в IPv4 большой пакет может быть фрагментирован</td></tr>
+</tbody></table></div>
+
+<h4>Заголовок IPv4</h4>
+<div class="scroll"><table><thead><tr><th>Поле</th><th>Расшифровка и назначение</th></tr></thead><tbody>
+<tr><td>Version</td><td>Версия протокола: 4</td></tr>
+<tr><td><b>IHL</b></td><td>Internet Header Length — длина заголовка в 32-битных словах: минимум <b>5</b> (20 байт), максимум 15 (60 байт)</td></tr>
+<tr><td><b>DS</b> (DSCP + ECN)</td><td>Differentiated Services: DSCP (Differentiated Services Code Point) задаёт приоритет для QoS, ECN (Explicit Congestion Notification) уведомляет о перегрузке. Раньше поле называлось ToS (Type of Service).</td></tr>
+<tr><td>Total Length</td><td>Длина всего пакета: заголовок + данные</td></tr>
+<tr><td>Identification, <b>Flags</b>, <b>Fragment Offset</b></td><td>Фрагментация: идентификатор исходного пакета, флаги DF («не фрагментировать») и MF («будут ещё фрагменты»), смещение фрагмента. Флаги и смещение используются только для фрагментации.</td></tr>
+<tr><td><b>TTL</b></td><td>Time To Live — время жизни: каждый маршрутизатор уменьшает на 1; при 0 пакет отбрасывается и отправителю уходит ICMP Time Exceeded. Защищает от бесконечных петель.</td></tr>
+<tr><td>Protocol</td><td>Что внутри: 1 — ICMP, 6 — TCP, 17 — UDP</td></tr>
+<tr><td>Header Checksum</td><td>Контрольная сумма заголовка; пересчитывается на каждом хопе, потому что меняется TTL</td></tr>
+<tr><td>Source / Destination IP Address</td><td>IP отправителя и получателя; не меняются по пути (если нет NAT)</td></tr>
+<tr><td>Options</td><td>Необязательные поля</td></tr>
+</tbody></table></div>
+
+<h4>Ограничения IPv4 и NAT</h4>
 <ul>
-<li><b>Свойства IP:</b> работает без установления соединения (connectionless), по принципу best effort — без гарантий доставки, без повторной передачи и без сборки по порядку (всё это делает TCP); не зависит от среды передачи (media independent).</li>
+<li><b>Проблемы IPv4:</b> исчерпание адресов; нет сквозной связности (end-to-end) из-за NAT; сложность сетей.</li>
+<li><b>NAT</b> (Network Address Translation — трансляция сетевых адресов) на границе сети заменяет частный IP отправителя на публичный, когда пакет уходит наружу. Плюс: много устройств выходят в Интернет через один публичный адрес, и адреса IPv4 расходуются медленнее. Минусы: ломается сквозная связность, есть проблемы у приложений, которым нужна прямая связь (VoIP, P2P), задержки на трансляцию. Аутентификации NAT не добавляет и коммутаторы не замедляет.</li>
 </ul>
-<div class="scroll"><table><thead><tr><th>Поле заголовка IPv4</th><th>Что важно</th></tr></thead><tbody>
-<tr><td>Version</td><td>4</td></tr>
-<tr><td>IHL (header length)</td><td>Длина заголовка в 32-битных словах. Минимум <b>5</b> (это 20 байт), максимум 15 (60 байт).</td></tr>
-<tr><td>DS / ToS</td><td>Приоритет для QoS</td></tr>
-<tr><td>Total length</td><td>Длина всего пакета</td></tr>
-<tr><td>Identification, <b>Flags</b>, <b>Fragment offset</b></td><td>Нужны для фрагментации. Флаги и смещение фрагмента используются только для неё.</td></tr>
-<tr><td>TTL</td><td>Уменьшается на каждом маршрутизаторе; при 0 пакет отбрасывается</td></tr>
-<tr><td>Protocol</td><td>1 — ICMP, 6 — TCP, 17 — UDP</td></tr>
-<tr><td>Checksum, Source, Destination</td><td>Контрольная сумма заголовка, IP-адреса источника и назначения</td></tr>
+
+<h4>Заголовок IPv6</h4>
+<p>Фиксированные <b>40 байт</b>: Version, Traffic Class (аналог DS), Flow Label (метка потока), Payload Length (длина данных), Next Header (аналог Protocol), <b>Hop Limit</b> (аналог TTL), адреса по 128 бит.</p>
+<ul>
+<li><b>Что убрали и почему:</b> контрольную сумму — целостность и так проверяют L2 (FCS) и L4. Фрагментацию маршрутизаторами — фрагментирует только источник, размер подбирается через PMTUD. Опции — вынесены в extension headers (дополнительные заголовки). В итоге маршрутизатор обрабатывает пакет быстрее.</li>
+</ul>
+
+<h4>Как хост решает, куда отправить пакет</h4>
+<ol>
+<li>Операция AND своего IP с маской даёт адрес своей сети.</li>
+<li>AND IP назначения с той же маской даёт адрес сети назначения.</li>
+<li>Сети совпали — получатель локальный: отправить напрямую (ARP за MAC получателя). Не совпали — получатель удалённый: отправить <b>шлюзу по умолчанию</b> (ARP за MAC шлюза).</li>
+</ol>
+<ul>
+<li><b>Шлюз по умолчанию</b> (default gateway) — IP интерфейса маршрутизатора в той же сети, что и хост. Без него хост общается только со своей сетью. Для маршрутизатора аналогом шлюза служит следующий узел (next hop) — интерфейс соседа: у R1 это S0/0/0 маршрутизатора R2.</li>
+<li><b>Таблица маршрутизации хоста</b> в Windows: <code>route print</code> или <code>netstat -r</code>. <code>show ip route</code> — команда IOS, а <code>tracert</code> и <code>netstat -s</code> таблицу не показывают.</li>
+</ul>
+
+<h4>Таблица маршрутизации маршрутизатора</h4>
+<p><b>Таблица маршрутизации</b> — служебные данные о маршрутах к адресатам (обычно к сетям назначения), по которым выбирается путь пакета.</p>
+<div class="scroll"><table><thead><tr><th>Код</th><th>Тип маршрута</th><th>Как появляется</th></tr></thead><tbody>
+<tr><td><b>C</b></td><td>Connected — непосредственно подключённая сеть</td><td>Интерфейс с IP-адресом в состоянии up/up</td></tr>
+<tr><td><b>L</b></td><td>Local — адрес самого интерфейса (/32)</td><td>Вместе с C</td></tr>
+<tr><td><b>S</b></td><td>Static — статический</td><td>Администратор вводит <code>ip route сеть маска next-hop</code></td></tr>
+<tr><td><b>O</b>, <b>D</b></td><td>Dynamic — динамические: OSPF (Open Shortest Path First), EIGRP (Enhanced Interior Gateway Routing Protocol)</td><td>Маршрутизаторы обмениваются маршрутами сами</td></tr>
+<tr><td><b>S*</b></td><td>Default route — маршрут по умолчанию (0.0.0.0/0)</td><td>«Всё неизвестное — сюда», обычно в сторону провайдера</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>IPv6-заголовок</b> упрощён: Version, Traffic Class, Flow Label, Payload Length, Next Header, Hop Limit, 128-битные адреса.</li>
-<li><b>NAT</b> подменяет исходный частный IP на публичный, когда пакет уходит наружу. Плюс — экономит адреса IPv4. Минус — ломает сквозную связность (end-to-end) для части приложений.</li>
-<li><b>Куда хост отправляет пакет:</b> в своей сети — напрямую (ARP за MAC получателя), в чужой — <b>шлюзу по умолчанию</b> (ARP за MAC шлюза). Пример: хост 195.209.225.5/27 находится в сети .0–.31, поэтому пакет на .67 уходит на шлюз.</li>
-<li><b>Шлюз по умолчанию</b> — IP интерфейса маршрутизатора в той же сети. Для маршрутизатора это интерфейс соседа (next hop): у R1 — S0/0/0 маршрутизатора R2.</li>
-<li><b>Таблица маршрутизации</b> — служебные данные о маршрутах к адресатам (обычно к сетям), по которым выбирается путь. На Windows её выводят <code>route print</code> и <code>netstat -r</code>; <code>show ip route</code> — команда IOS, <code>tracert</code> и <code>netstat -s</code> её не показывают. В IOS: C — подключённая сеть, L — локальный адрес, S — статический маршрут, O — OSPF, 0.0.0.0/0 — маршрут по умолчанию.</li>
-<li><b>Маршрутизатор с кадром:</b> снимает Ethernet-заголовок, ищет сеть назначения в таблице. Если маршрут есть — делает новый L2-заголовок для выходного интерфейса (на serial это HDLC или PPP). Если нет — отбрасывает пакет. Основные функции маршрутизатора: выбор пути (routing) и пересылка пакетов (switching).</li>
+<li><b>Выбор маршрута в Cisco:</b> 1) самое длинное совпадение префикса (longest prefix match — самый точный маршрут); 2) наименьшее <b>AD</b> (Administrative Distance — административное расстояние, «доверие» к источнику маршрута), если маршруты от разных протоколов; 3) наименьшая <b>метрика</b> внутри одного протокола.</li>
+<li><b>Как читать запись:</b> <code>D 10.1.1.0/24 [90/2170112] via 209.165.200.226, 00:00:05, Serial0/0/0</code>. D — EIGRP; 10.1.1.0/24 — сеть; 90 — AD; 2170112 — метрика; после via — следующий узел; дальше время в таблице и выходной интерфейс.</li>
+<li>Если в <code>show ip route</code> нет подключённых сетей, интерфейсы administratively down: не введена <code>no shutdown</code>.</li>
 </ul>
-<ul>
-<li>На каждом хопе TTL уменьшается на 1, поэтому контрольная сумма заголовка пересчитывается. Поле DS (DSCP и ECN) служит для QoS.</li>
-<li><b>Заголовок IPv6</b> — фиксированные 40 байт. Контрольной суммы нет; фрагментирует только источник (размер подбирается через PMTUD); опции вынесены в extension headers. Аналог TTL в IPv6 — <b>Hop Limit</b>.</li>
-<li><b>Выбор маршрута в Cisco:</b> 1) самое длинное совпадение префикса (longest prefix match); 2) наименьшее административное расстояние (AD), если маршруты от разных протоколов; 3) наименьшая метрика внутри одного протокола.</li>
-<li>Запись <code>D 10.1.1.0/24 [90/2170112] via 209.165.200.226, Serial0/0/0</code>: D — EIGRP, 90 — AD, 2170112 — метрика, после via — next hop и выходной интерфейс. Маршрут по умолчанию <code>ip route 0.0.0.0 0.0.0.0 …</code> помечается S*. Статический маршрут — <code>ip route сеть маска next-hop</code>.</li>
-<li>Если в <code>show ip route</code> нет подключённых сетей, значит интерфейсы administratively down: не введена команда <code>no shutdown</code>.</li>
-</ul>
+
+<h4>Что делает маршрутизатор с пакетом</h4>
+<p>Принимает кадр и проверяет FCS → снимает заголовок 2-го уровня → смотрит IP назначения → ищет маршрут → уменьшает TTL → строит <b>новый</b> кадр для выходного интерфейса (на последовательном канале — HDLC или PPP) и отправляет. Если маршрута нет, пакет отбрасывается. <b>Основные функции маршрутизатора:</b> выбор пути (path selection, routing) и пересылка пакетов (packet forwarding, по терминологии Cisco — switching).</p>
+<div class="key"><b>В тесте</b><ul><li>IP не повторяет потерянное, не упорядочивает и не гарантирует доставку — всё это делает TCP. IP работает без соединения и не зависит от среды.</li><li>Хост 195.209.225.5/27 находится в сети .0–.31, поэтому пакет на .67 уходит шлюзу по умолчанию.</li><li>Минимальное значение IHL — 5. Только для фрагментации — флаги и смещение фрагмента.</li></ul></div>
 </article>
 
 <article class="mod" id="mod-9"><h3>9. Разрешение адресов <span class="en">Address Resolution</span></h3>
+<p class="lead">Хост знает IP получателя, но чтобы собрать кадр, ему нужен MAC следующего устройства. Это сопоставление выполняют ARP (IPv4) и ND (IPv6).</p>
+<div class="scroll"><table><thead><tr><th>Адрес</th><th>Уровень</th><th>Свойства</th></tr></thead><tbody>
+<tr><td>IP</td><td>3, логический</td><td>Иерархический (сеть + узел), маршрутизируется, задаётся администратором или DHCP</td></tr>
+<tr><td>MAC</td><td>2, физический</td><td>Плоский, не маршрутизируется, прошит в NIC</td></tr>
+</tbody></table></div>
+
+<h4>ARP</h4>
+<p><b>ARP</b> (Address Resolution Protocol — протокол разрешения адресов) находит MAC по известному IPv4-адресу, то есть преобразует адрес сетевого уровня в адрес канального.</p>
+<pre>ARP Request → broadcast FF:FF:FF:FF:FF:FF
+              «У кого IP 192.168.1.20? Сообщите MAC»
+              содержит: IP и MAC отправителя, IP искомого узла
+ARP Reply   → unicast, только тому, кто спрашивал
+              «192.168.1.20 — это AA:AA:AA:AA:AA:AA»</pre>
 <ul>
-<li><b>ARP</b> сопоставляет IPv4-адрес с MAC-адресом, то есть преобразует адрес сетевого уровня в адрес канального. <b>Запрос</b> отправляется на широковещательный MAC и содержит IP искомого узла; <b>ответ</b> — unicast. ARP работает поверх Ethernet, а не IP, и не маршрутизируется.</li>
-<li><b>ARP-кэш</b> (<code>arp -a</code>) — таблица «IP ↔ MAC». Её строит ARP, а не DNS, DHCP или ICMP.</li>
-<li><b>Реальные проблемы ARP:</b> широковещательный запрос наводняет всю подсеть, и все узлы обязаны его обработать; ARP-спуфинг. Не проблемы: «большой размер ответа», «перегрузка MAC-таблицы коммутатора».</li>
-<li><b>IPv6</b> вместо ARP использует Neighbor Discovery (ICMPv6): NS/NA — поиск соседа, RS/RA — поиск маршрутизатора.</li>
+<li>Запрос широковещательный, потому что отправитель не знает, кто владеет адресом. Ответ индивидуальный, потому что нужен только спросившему.</li>
+<li>Результат хранится в <b>ARP-таблице</b> (ARP-кэше) ограниченное время. Хост смотрит именно в неё, а не в MAC-таблицу коммутатора. Если на запрос никто не ответил, пакет не отправляется — данные широковещательно не рассылаются.</li>
+<li>ARP работает поверх Ethernet (не поверх IP) и не выходит за пределы своей сети: маршрутизаторы его не пересылают.</li>
+<li><b>Если адресат в другой сети</b>, ARP ищет MAC <b>шлюза по умолчанию</b>. IP назначения в пакете остаётся адресом конечного хоста.</li>
 </ul>
 <ul>
-<li>ARP-запрос содержит IP и MAC отправителя и IP искомого узла. Если никто не ответил, данные не отправляются — никакой широковещательной рассылки самих данных нет. Хост смотрит в свою ARP-таблицу, а не в MAC-таблицу коммутатора.</li>
-<li>Защита от ARP-спуфинга (атака MITM): Dynamic ARP Inspection, port security, статические записи.</li>
-<li><b>ND в IPv6</b> отправляет NS не на broadcast, а на multicast-адрес solicited-node (FF02::1:FFxx:xxxx), поэтому запрос обрабатывает узкая группа узлов. Кроме того, ND проверяет дублирование адреса (DAD) и сообщает о лучшем пути (Redirect).</li>
-<li>Команды: <code>show ip arp</code>, <code>show ipv6 neighbors</code> (IOS), <code>arp -a</code> (Windows).</li>
+<li><b>Проблемы ARP:</b>
+  <ul>
+  <li>Широковещательный запрос наводняет всю подсеть, и каждый узел обязан его обработать.</li>
+  <li><b>ARP spoofing / poisoning</b> (подмена ARP): злоумышленник рассылает поддельные ответы вида «MAC шлюза — мой», и трафик идёт через него. Это атака <b>MITM</b> (Man-in-the-Middle — «человек посередине»). Защита: DAI (Dynamic ARP Inspection — динамическая проверка ARP), port security, статические записи.</li>
+  </ul></li>
+<li><b>Не проблемы:</b> «огромный размер ARP-ответа», «перегрузка MAC-таблицы коммутатора», «коммутаторы концентрируют весь трафик».</li>
 </ul>
-<div class="key"><b>В тесте</b><ul><li>Хост A отправляет пакет хосту B в другой сети: MAC назначения в кадре — это MAC интерфейса шлюза, IP назначения — адрес хоста B.</li></ul></div>
+
+<h4>Neighbor Discovery в IPv6</h4>
+<p>В IPv6 ARP нет. Его заменяет <b>ND</b> (Neighbor Discovery — обнаружение соседей) на основе ICMPv6.</p>
+<div class="scroll"><table><thead><tr><th>Сообщение</th><th>Расшифровка</th><th>Назначение</th></tr></thead><tbody>
+<tr><td><b>RS</b></td><td>Router Solicitation — запрос маршрутизатора</td><td>Хост: «маршрутизаторы, отзовитесь»</td></tr>
+<tr><td><b>RA</b></td><td>Router Advertisement — объявление маршрутизатора</td><td>Маршрутизатор сообщает префикс, шлюз и способ настройки (основа SLAAC)</td></tr>
+<tr><td><b>NS</b></td><td>Neighbor Solicitation — запрос соседа</td><td>Аналог ARP-запроса; отправляется на multicast-адрес solicited-node (FF02::1:FFxx:xxxx), а не на broadcast, поэтому его обрабатывает узкая группа узлов</td></tr>
+<tr><td><b>NA</b></td><td>Neighbor Advertisement — объявление соседа</td><td>Аналог ARP-ответа</td></tr>
+<tr><td>Redirect</td><td>Перенаправление</td><td>Маршрутизатор сообщает о лучшем следующем узле</td></tr>
+</tbody></table></div>
+<p>С помощью NS и NA также выполняется <b>DAD</b> (Duplicate Address Detection — проверка дублирования адреса): хост убеждается, что его адрес не занят.</p>
+<p><b>Команды:</b> <code>show ip arp</code> и <code>show ipv6 neighbors</code> (IOS), <code>arp -a</code> (Windows).</p>
+<div class="key"><b>В тесте</b><ul><li>Верно об ARP: запрос идёт на broadcast-адрес; ARP преобразует адрес сетевого уровня в адрес канального. Неверно: «использует IP как транспорт», «запросы маршрутизируются».</li><li>Таблицу из вывода <code>arp -a</code> строит ARP, а не DNS, DHCP или ICMP.</li></ul></div>
 </article>
 
 <article class="mod" id="mod-10"><h3>10. Базовая настройка маршрутизатора <span class="en">Basic Router Configuration</span></h3>
-<pre>hostname R1
-enable secret class
-line console 0
- password cisco
- login
-interface g0/0/0
- description LAN
- ip address 192.168.10.1 255.255.255.0
- ipv6 address 2001:db8:acad:10::1/64
- no shutdown                 ! интерфейсы маршрутизатора по умолчанию выключены
-copy running-config startup-config</pre>
-<div class="scroll"><table><thead><tr><th>Память</th><th>Что хранит</th></tr></thead><tbody>
-<tr><td>RAM</td><td>running-config, таблицу маршрутизации, ARP-таблицу, буферы. Всё стирается при выключении.</td></tr>
-<tr><td>NVRAM</td><td>startup-config. Сохраняет содержимое без питания.</td></tr>
-<tr><td>Flash</td><td>Образ IOS</td></tr>
-<tr><td>ROM</td><td>Загрузчик (bootstrap) и POST</td></tr>
+<p class="lead">Маршрутизатор настраивается в той же IOS, что и коммутатор, но у него есть маршрутизируемые интерфейсы, и по умолчанию они выключены.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Коммутатор 2-го уровня</th><th>Маршрутизатор</th></tr></thead><tbody>
+<tr><td>IP на физическом порту</td><td>Нельзя, только на SVI</td><td>Можно, на каждом интерфейсе</td></tr>
+<tr><td>Порты по умолчанию</td><td>Включены</td><td><b>Выключены</b> (shutdown)</td></tr>
+<tr><td>Основная работа</td><td>Коммутация по MAC внутри сети</td><td>Маршрутизация по IP между сетями</td></tr>
 </tbody></table></div>
-<ul>
-<li>Проверка: <code>show ip interface brief</code>, <code>show ip route</code>, <code>show interfaces</code>, <code>show running-config</code>.</li>
-<li>Если на консоли задан пароль, но нет команды <code>login</code>, пароль не спрашивается: сразу появляется <code>R1&gt;</code>.</li>
-<li>Вывод <code>debug</code> по умолчанию идёт на консоль. Чтобы видеть его в Telnet или SSH, нужна команда <code>terminal monitor</code>.</li>
-</ul>
+<pre>enable
+configure terminal
+ hostname R1
+ enable secret class
+ line console 0
+  password cisco
+  login
+ line vty 0 4
+  password cisco
+  login
+  transport input ssh
+ service password-encryption
+ banner motd #Authorized access only#
+ interface g0/0/0
+  description Link to LAN      ! описание: для документации
+  ip address 192.168.10.1 255.255.255.0
+  ipv6 address 2001:db8:acad:10::1/64
+  no shutdown
+ interface loopback 0          ! виртуальный интерфейс, всегда up
+  ip address 10.0.0.1 255.255.255.255
+end
+copy running-config startup-config</pre>
+
+<h4>Память маршрутизатора</h4>
+<div class="scroll"><table><thead><tr><th>Память</th><th>Расшифровка</th><th>Что хранит</th><th>При выключении</th></tr></thead><tbody>
+<tr><td><b>RAM</b></td><td>Random Access Memory</td><td>Работающая IOS, running-config, таблица маршрутизации, ARP-кэш, буферы пакетов</td><td>Стирается</td></tr>
+<tr><td><b>ROM</b></td><td>Read-Only Memory</td><td>Загрузчик (bootstrap), <b>POST</b> (Power-On Self-Test — самотестирование при включении), аварийная мини-IOS</td><td>Сохраняется</td></tr>
+<tr><td><b>NVRAM</b></td><td>Non-Volatile RAM</td><td>startup-config</td><td>Сохраняется</td></tr>
+<tr><td><b>Flash</b></td><td>Флеш-память</td><td>Образ IOS и другие файлы</td><td>Сохраняется</td></tr>
+</tbody></table></div>
+<p><b>Загрузка:</b> POST (из ROM) → bootstrap (ROM) → поиск IOS: flash → TFTP-сервер → ROM → IOS распаковывается в RAM и работает оттуда → поиск конфигурации: NVRAM → TFTP → режим первоначальной настройки (setup mode). IOS <b>хранится во flash</b>, а <b>работает в RAM</b>.</p>
+
+<h4>Проверка</h4>
 <div class="scroll"><table><thead><tr><th>Status</th><th>Protocol</th><th>Что значит</th></tr></thead><tbody>
 <tr><td>up</td><td>up</td><td>Интерфейс работает</td></tr>
-<tr><td>up</td><td>down</td><td>Проблема L2: инкапсуляция, keepalive, clock rate</td></tr>
+<tr><td>up</td><td>down</td><td>Проблема 2-го уровня: инкапсуляция, keepalive, clock rate</td></tr>
 <tr><td>administratively down</td><td>down</td><td>Не введена <code>no shutdown</code></td></tr>
-<tr><td>down</td><td>down</td><td>Проблема L1: кабель, выключенный порт соседа</td></tr>
+<tr><td>down</td><td>down</td><td>Проблема 1-го уровня: кабель, выключен порт соседа</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Загрузка:</b> POST (ROM) → bootstrap (ROM) → поиск IOS: flash → TFTP → ROM → IOS распаковывается в RAM и работает оттуда → поиск конфигурации: NVRAM → TFTP → setup mode. IOS <b>хранится во flash</b>, а <b>работает в RAM</b>.</li>
-<li>Порты маршрутизатора по умолчанию выключены, порты коммутатора — включены. Интерфейс loopback виртуальный и всегда в состоянии up, удобен для тестов. <code>description</code> документирует назначение интерфейса.</li>
-<li><code>show version</code> — версия IOS и uptime. <code>show file systems</code> — звёздочка отмечает файловую систему по умолчанию. <code>copy running-config tftp</code> запросит IP TFTP-сервера.</li>
-<li><code>login</code> вводится в режиме линии <code>(config-line)#</code>. Консольный порт пакеты не пересылает; для удалённого доступа через модем есть AUX.</li>
+<li><code>show ip interface brief</code> — интерфейсы, IP, Status/Protocol. <code>show ip route</code> — таблица маршрутизации. <code>show interfaces</code> — детали и ошибки. <code>show running-config</code> — конфигурация. <code>show version</code> — версия IOS, время работы, регистр конфигурации.</li>
+<li><code>show file systems</code> — файловые системы; звёздочка отмечает файловую систему по умолчанию. <code>copy running-config tftp</code> — резервная копия на <b>TFTP</b>-сервер (Trivial File Transfer Protocol), команда запросит его IP.</li>
+<li>Если на консоли задан пароль, но нет команды <code>login</code>, пароль не спрашивается: сразу появляется <code>R1&gt;</code>. Команда <code>login</code> вводится в режиме линии <code>(config-line)#</code>.</li>
+<li>Вывод <code>debug</code> по умолчанию идёт на консоль. Чтобы видеть его в Telnet или SSH, нужна <code>terminal monitor</code>.</li>
+<li>Консольный порт пакеты не пересылает; для удалённого доступа через модем есть AUX.</li>
 </ul>
+<div class="key"><b>В тесте</b><ul><li>После <code>copy run start</code> изменения сохраняются в NVRAM и загрузятся при перезапуске. Две функции NVRAM: хранить startup-config и сохранять содержимое без питания.</li></ul></div>
 </article>
 
 <section class="gh" data-g="4"><h2>Модули 11–13</h2><button type="button" class="ghost" data-start="4">Мини-экзамен по модулям 11–13</button></section>
 
 <article class="mod" id="mod-11"><h3>11. Адресация IPv4 <span class="en">IPv4 Addressing</span></h3>
+<p class="lead">Главный расчётный модуль: структура адреса, маски, типы адресов и разбиение сетей на подсети.</p>
+
+<h4>Структура адреса</h4>
 <ul>
-<li>32 бита: сетевая часть и узловая. <b>Маска</b> задаёт границу между ними, то есть структуру адреса. Операция <b>AND</b> адреса и маски даёт адрес сети назначения.</li>
-<li>Число узлов в подсети: 2<sup>h</sup> − 2, где h — число бит под узлы (минус адрес сети и широковещательный адрес).</li>
+<li>IPv4-адрес — 32 бита (4 октета). Он делится на <b>сетевую часть</b> (одинакова у всех узлов сети) и <b>узловую часть</b> (уникальна для узла).</li>
+<li><b>Маска подсети</b> задаёт границу между ними, то есть структуру адреса: единицы — сетевая часть, нули — узловая. <b>Длина префикса</b> /n — число единиц в маске: /24 = 255.255.255.0.</li>
+<li><b>Операция AND</b> (логическое «И») адреса и маски даёт <b>адрес сети</b>. Так хост и маршрутизатор узнают сеть назначения.</li>
 </ul>
-<div class="scroll"><table class="num"><thead><tr><th>Префикс</th><th>Маска</th><th>Узлов</th><th>Шаг</th></tr></thead><tbody>
-<tr><td>/24</td><td>255.255.255.0</td><td>254</td><td>256</td></tr>
-<tr><td>/25</td><td>255.255.255.128</td><td>126</td><td>128</td></tr>
-<tr><td>/26</td><td>255.255.255.192</td><td>62</td><td>64</td></tr>
-<tr><td>/27</td><td>255.255.255.224</td><td>30</td><td>32</td></tr>
-<tr><td>/28</td><td>255.255.255.240</td><td>14</td><td>16</td></tr>
-<tr><td>/29</td><td>255.255.255.248</td><td>6</td><td>8</td></tr>
-<tr><td>/30</td><td>255.255.255.252</td><td>2</td><td>4</td></tr>
+<pre>IP:    192.168.10.130  = 11000000.10101000.00001010.10000010
+Маска: 255.255.255.192 = 11111111.11111111.11111111.11000000
+AND →  192.168.10.128  — адрес сети</pre>
+<div class="scroll"><table><thead><tr><th>Адрес в сети</th><th>Признак</th><th>Можно назначить узлу?</th></tr></thead><tbody>
+<tr><td>Адрес сети</td><td>Все биты узловой части = 0</td><td>Нет</td></tr>
+<tr><td>Адреса узлов</td><td>Всё между адресом сети и broadcast</td><td>Да</td></tr>
+<tr><td>Широковещательный (broadcast)</td><td>Все биты узловой части = 1</td><td>Нет</td></tr>
 </tbody></table></div>
+<p>Число узлов в подсети = 2<sup>h</sup> − 2, где h — число бит узловой части (минус адрес сети и broadcast). Число подсетей = 2<sup>n</sup>, где n — заимствованные биты.</p>
+
+<h4>Таблица масок</h4>
+<div class="scroll"><table class="num"><thead><tr><th>Префикс</th><th>Маска</th><th>Шаг (адресов)</th><th>Узлов</th><th>Подходит для</th></tr></thead><tbody>
+<tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td><td>до 254</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td>128</td><td>126</td><td>65–126</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>64</td><td>62</td><td>31–62</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>32</td><td>30</td><td>15–30</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td><td>7–14</td></tr>
+<tr><td>/29</td><td>255.255.255.248</td><td>8</td><td>6</td><td>3–6</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>4</td><td>2</td><td>WAN-канал «точка-точка»</td></tr>
+</tbody></table></div>
+
+<h4>Алгоритм решения задач на подсети</h4>
+<ol>
+<li>Найдите «интересный» октет — тот, где маска не 255 и не 0.</li>
+<li>Шаг = 256 − значение маски в этом октете.</li>
+<li>Выпишите границы блоков: 0, шаг, 2·шаг…</li>
+<li>Найдите блок, в который попадает адрес.</li>
+<li>Первый адрес блока — сеть, последний — broadcast, между ними — узлы.</li>
+</ol>
 <ul>
-<li><b>Выбор маски по числу узлов:</b> 25 → /27, 40 → /26, 126 → /25. Одна маска на несколько подсетей выбирается по самой большой из них: 10 узлов → /28.</li>
-<li><b>Диапазон → маска:</b> 111.24.0.1 – 111.31.255.254 — во втором октете меняются 8 значений (24…31), это 3 бита, значит /13 = 255.248.0.0.</li>
-<li><b>Принадлежность подсети:</b> 192.168.1.96 — обычный узел в 192.168.1.64/26 (диапазон .64–.127).</li>
-<li><b>Типы адресов:</b> unicast; broadcast; multicast 224.0.0.0–239.255.255.255 — бывает только адресом назначения, а 224.0.0.0–224.0.0.255 маршрутизаторы не пересылают; на multicast работают протоколы маршрутизации.</li>
-<li><b>Частные адреса:</b> 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. Особые: 127.0.0.0/8 — loopback, 169.254.0.0/16 — APIPA (DHCP не ответил). Октет не может быть больше 255, так что 32.257.98.14 — неверная запись.</li>
-<li><b>Классы:</b> A 1–126 (/8), B 128–191 (/16), C 192–223 (/24), D — multicast, E — экспериментальные.</li>
-<li><b>Подсети «все нули» и «все единицы»</b> в классической практике не рекомендуются. Поэтому при разбиении класса B под номер подсети нужно минимум 2 бита, и на узлы остаётся 14 бит.</li>
-<li><b>VLSM</b> — подсети разного размера. Распределение начинают с самой большой: 192.168.10.0/24, сеть на 100 узлов получает /25 (.0–.127), следующая на 40 узлов — /26 с .128.</li>
+<li>/26 → шаг 64 → блоки .0, .64, .128, .192. Адрес 192.168.1.96 — обычный узел в 192.168.1.64/26 (.64–.127). В /29 он оказался бы адресом сети (блоки .64, .72 … .96).</li>
+<li>Broadcast для 172.16.16.0/22: маска 255.255.<b>252</b>.0, интересный октет — третий, шаг 4, блок 16–19 → <b>172.16.19.255</b>.</li>
+<li>Диапазон 111.24.0.1 – 111.31.255.254: во втором октете 8 значений (24–31), это 3 бита, значит /13 = 255.248.0.0.</li>
+<li>Маска по числу узлов: 25 → /27, 40 → /26 (/27 даёт только 30), 126 → /25. Одна маска на несколько подсетей выбирается по самой большой: подсети на 10, 8 и 2 узла → /28.</li>
+<li>Разбить /26 на каналы /30 — заимствовать 30 − 26 = 4 бита. 16 подсетей из 172.16.0.0/16 — 4 бита (/20).</li>
 </ul>
-<p><b>Алгоритм для любой задачи на подсети:</b> 1) найдите «интересный» октет, где маска не 255 и не 0; 2) шаг = 256 − значение маски в этом октете; 3) выпишите границы блоков: 0, шаг, 2·шаг…; 4) найдите блок, в который попадает адрес; 5) первый адрес блока — сеть, последний — broadcast, всё между ними — узлы. Число подсетей = 2<sup>n</sup>, где n — заимствованные биты.</p>
+
+<h4>VLSM</h4>
+<p><b>VLSM</b> (Variable Length Subnet Mask — маски переменной длины) — подсети разного размера под реальные потребности, без потери адресов. Правила: распределять от большей подсети к меньшей; каждая подсеть начинается на границе своего блока; диапазоны не должны пересекаться.</p>
 <ul>
-<li>Broadcast для 172.16.16.0/22: маска 255.255.252.0, интересный октет — третий, шаг 4, блок 16–19, broadcast — <b>172.16.19.255</b>.</li>
-<li>Разбить /26 на WAN-подсети /30 — заимствовать 30 − 26 = 4 бита. 16 подсетей из 172.16.0.0/16 — 4 бита (/20).</li>
-<li>VLSM внутри 192.168.1.64/26 на 18 и 10 узлов: 192.168.1.64/27 и 192.168.1.96/28. Две сети по 10 узлов и одна на 6 начиная с 10.1.1.128: .128/28, .144/28, .160/29. Каждая подсеть начинается на границе своего блока, диапазоны не перекрываются.</li>
-<li><b>172.16.0.0/12 — это только 172.16–172.31.</b> Поэтому 172.20.4.4 — частный адрес, а 172.32.5.2 — публичный. Адрес сети и broadcast узлу назначить нельзя. 255.255.255.255 — ограниченный broadcast.</li>
-<li>Статические адреса дают серверам, принтерам и сетевым устройствам (их адреса предсказуемы, их удобно отслеживать), DHCP — клиентским устройствам.</li>
+<li>192.168.10.0/24: сеть на 100 узлов получает /25 (.0–.127), следующая на 40 узлов — /26 начиная с <b>.128</b>.</li>
+<li>Внутри 192.168.1.64/26 на 18 и 10 узлов: 192.168.1.64/27 (.64–.95) и 192.168.1.96/28 (.96–.111).</li>
+<li>Две сети по 10 узлов и одна на 6 начиная с 10.1.1.128: 10.1.1.128/28, 10.1.1.144/28, 10.1.1.160/29.</li>
+</ul>
+
+<h4>Типы адресов</h4>
+<div class="scroll"><table><thead><tr><th>Тип</th><th>Диапазон</th><th>Назначение</th></tr></thead><tbody>
+<tr><td>Unicast</td><td>Обычные адреса узлов</td><td>Одному получателю</td></tr>
+<tr><td>Broadcast</td><td>Направленный (последний адрес сети) и ограниченный 255.255.255.255</td><td>Всем узлам сети; маршрутизаторы ограниченный broadcast не пересылают</td></tr>
+<tr><td>Multicast</td><td>224.0.0.0 – 239.255.255.255</td><td>Группе узлов: один пакет — многим подписанным. Используется протоколами маршрутизации, видео. 224.0.0.0–224.0.0.255 — link-local, маршрутизаторы их не пересылают. Multicast-адрес бывает только адресом назначения.</td></tr>
+<tr><td><b>Частные</b> (RFC 1918)</td><td>10.0.0.0/8, 172.16.0.0/12 (только 172.16–172.31), 192.168.0.0/16</td><td>Внутри организаций, в Интернет выходят через NAT. 172.20.4.4 — частный, 172.32.5.2 — публичный.</td></tr>
+<tr><td>Публичные</td><td>Все остальные маршрутизируемые</td><td>Уникальны в Интернете; выдают <b>RIR</b> (Regional Internet Registries, региональные регистраторы: RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC) через провайдеров</td></tr>
+<tr><td>Loopback</td><td>127.0.0.0/8 (обычно 127.0.0.1)</td><td>Хост обращается сам к себе: проверка стека TCP/IP</td></tr>
+<tr><td><b>APIPA</b> (link-local)</td><td>169.254.0.0/16</td><td>Automatic Private IP Addressing: Windows назначает себе такой адрес, если DHCP-сервер не ответил</td></tr>
+<tr><td>TEST-NET</td><td>192.0.2.0/24 и др.</td><td>Для документации и примеров</td></tr>
+</tbody></table></div>
+<p><b>Устаревшие классы</b> (classful): A 1–126 (/8), B 128–191 (/16), C 192–223 (/24), D 224–239 (multicast), E 240–255 (экспериментальные). Октет не может быть больше 255: запись 32.257.98.14 неверна.</p>
+
+<h4>Сегментация сети</h4>
+<ul>
+<li><b>Широковещательный домен</b> — часть сети, куда доходит broadcast. Его границы — маршрутизаторы. Большой домен даёт много широковещательного трафика, медленную работу и проблемы безопасности. Разбиение на подсети уменьшает трафик, повышает производительность, упрощает управление и защиту.</li>
+<li><b>Подсети «все нули» и «все единицы»</b> в классической практике не рекомендуется использовать. Поэтому при разбиении сети класса B под номер подсети нужно минимум 2 бита, и на узлы остаётся 14 бит.</li>
+<li><b>Статические адреса</b> назначают серверам, принтерам, маршрутизаторам и коммутаторам: их адреса предсказуемы, их удобно отслеживать. <b>DHCP</b> — клиентским устройствам: меньше ошибок и работы.</li>
 </ul>
 </article>
 
 <article class="mod" id="mod-12"><h3>12. Адресация IPv6 <span class="en">IPv6 Addressing</span></h3>
+<p class="lead">Зачем нужен IPv6, как записываются и сокращаются его адреса, какие бывают типы адресов и как хосты получают их автоматически.</p>
 <ul>
-<li>128 бит, 8 групп по 4 hex-цифры. <b>Сжатие:</b> ведущие нули в группе убираются; <code>::</code> заменяет одну, самую длинную серию нулевых групп и <b>только один раз</b>. Пример: 2001:0000:0000:abcd:0000:0000:0000:0001 → 2001:0:0:abcd::1.</li>
+<li><b>Зачем:</b> адреса IPv4 закончились, а устройств (IoT) становится всё больше. IPv6 даёт 128-битные адреса (около 3,4·10<sup>38</sup>), упрощённый заголовок, отсутствие broadcast и встроенную автонастройку. NAT для экономии адресов больше не нужен.</li>
+<li><b>Переход: способы сосуществования с IPv4:</b> <b>dual stack</b> — двойной стек, устройство работает одновременно с IPv4 и IPv6; <b>tunneling</b> — IPv6-пакет передаётся внутри IPv4; <b>translation</b> — трансляция, <b>NAT64</b> преобразует пакеты IPv6 в IPv4.</li>
 </ul>
-<div class="scroll"><table><thead><tr><th>Тип</th><th>Префикс</th><th>Что важно</th></tr></thead><tbody>
-<tr><td>Global unicast (GUA)</td><td>2000::/3</td><td>Глобальный префикс + Subnet ID + Interface ID. Маски и broadcast нет.</td></tr>
-<tr><td>Link-local</td><td>FE80::/10</td><td>Обязателен на каждом IPv6-интерфейсе, не маршрутизируется</td></tr>
-<tr><td>Unique local</td><td>FC00::/7</td><td>Аналог частных адресов</td></tr>
-<tr><td>Loopback</td><td>::1</td><td><code>ping ::1</code> проверяет стек IPv6 самого хоста</td></tr>
-<tr><td>Multicast</td><td>FF00::/8</td><td>FF02::1 — все узлы, FF02::2 — все маршрутизаторы</td></tr>
+
+<h4>Запись и сокращение</h4>
+<p>8 групп (хекстетов) по 4 hex-цифры, разделённых двоеточиями. Две правила сокращения:</p>
+<ol>
+<li>В каждой группе убираются <b>ведущие</b> нули: 0DB8 → DB8, 0000 → 0. Значащие нули выбрасывать нельзя: AB00 ≠ AB.</li>
+<li>Одна, самая длинная серия нулевых групп заменяется на <code>::</code> — <b>только один раз</b> в адресе. Если серий одинаковой длины несколько, заменяется самая левая.</li>
+</ol>
+<pre>2001:0000:0000:abcd:0000:0000:0000:0001
+→ 2001:0:0:abcd::1     верно (в конце серия из 4 нулевых групп)
+  2001:0:abcd::1       неверно: потеряна группа
+  2001::abcd::1        неверно: два «::»
+2001:0DB8:0000:0000:0000:0000:0000:0001 → 2001:DB8::1</pre>
+
+<h4>Типы адресов</h4>
+<div class="scroll"><table><thead><tr><th>Тип</th><th>Расшифровка</th><th>Префикс</th><th>Назначение</th></tr></thead><tbody>
+<tr><td><b>GUA</b></td><td>Global Unicast Address — глобальный индивидуальный</td><td>2000::/3 (начинается с 2 или 3)</td><td>Аналог публичного IPv4: уникален и маршрутизируется в Интернете</td></tr>
+<tr><td><b>LLA</b></td><td>Link-Local Address — локальный канальный</td><td>FE80::/10</td><td><b>Обязателен на каждом IPv6-интерфейсе.</b> Работает только в своём канале, не маршрутизируется. Используется для ND и как адрес шлюза.</td></tr>
+<tr><td><b>ULA</b></td><td>Unique Local Address — уникальный локальный</td><td>FC00::/7 (на практике FD00::/8)</td><td>Аналог частных IPv4, внутри организации</td></tr>
+<tr><td>Loopback</td><td>Петлевой</td><td>::1/128</td><td><code>ping ::1</code> проверяет стек IPv6 самого хоста</td></tr>
+<tr><td>Unspecified</td><td>Неопределённый</td><td>::/128</td><td>«Адреса ещё нет» — используется как источник при старте</td></tr>
+<tr><td>Multicast</td><td>Групповой</td><td>FF00::/8</td><td>FF02::1 — все узлы, FF02::2 — все маршрутизаторы, FF02::1:FFxx:xxxx — solicited-node. Не может быть адресом источника. <b>Broadcast в IPv6 нет</b>.</td></tr>
+<tr><td>Anycast</td><td>«Любому из группы»</td><td>Из пространства unicast</td><td>Один адрес на нескольких устройствах; пакет доставляется ближайшему</td></tr>
 </tbody></table></div>
+<p>FEC0::/10 — устаревшие site-local адреса.</p>
+
+<h4>Структура GUA</h4>
+<pre>2001:0DB8:ABCD:0001:0000:0000:0000:0001/64
+└─ глобальный префикс /48 ─┘└ Subnet ID 16 бит ┘└─ Interface ID 64 бита ─┘
+   выдаёт провайдер           номер подсети         идентификатор интерфейса</pre>
 <ul>
-<li><b>Переход с IPv4:</b> dual stack, туннелирование, трансляция. <b>NAT64</b> преобразует пакеты IPv6 в IPv4.</li>
-<li><b>Динамические адреса:</b> <b>SLAAC</b> — хост строит адрес сам по префиксу из Router Advertisement, сервер с учётом адресов не нужен; SLAAC + stateless DHCPv6; stateful DHCPv6. После <code>ipv6 unicast-routing</code> интерфейсы маршрутизатора начинают рассылать ICMPv6 RA.</li>
-<li><b>EUI-64:</b> MAC делится пополам, в середину вставляется FFFE, а 7-й бит первого байта инвертируется. 1C-6F-65-C2-BD-F8 → 1E6F:65FF:FEC2:BDF8.</li>
+<li>Маски нет — вместо неё длина префикса. Стандартная подсеть — <b>/64</b>, её требует SLAAC. Префикс /64 — это первые 4 группы: у 2001:DB8:BC15:A:12AB::1/64 префикс 2001:DB8:BC15:A::.</li>
+<li>Подсети удобно делить по границам нибблов (/64, /68, /72…). В IPv6 подсети нужны для иерархии сети, а не для экономии адресов. Диапазон 2001:DB8:BC15:A0:: … AF:: соответствует /60.</li>
 </ul>
-<ul>
-<li>Если нулевых серий одинаковой длины несколько, <code>::</code> ставится вместо самой левой. Значащие нули выбрасывать нельзя: AB00 ≠ AB. Пример: 2001:0DB8:0000:0000:0000:0000:0000:0001 → 2001:DB8::1.</li>
-<li>Есть ещё anycast (один адрес на нескольких устройствах) и unspecified <code>::</code> («адреса пока нет»). Multicast-адрес не может быть адресом источника.</li>
-<li>Стандартная подсеть — <b>/64</b>, её требует SLAAC. Префикс /64 — это первые 4 хекстета: у 2001:DB8:BC15:A:12AB::1/64 префикс 2001:DB8:BC15:A::. Подсети удобно делить по границам нибблов (/64, /68, /72…). В IPv6 подсети нужны для иерархии сети, а не для экономии адресов. Диапазон 2001:DB8:BC15:A0:: … AF:: соответствует /60.</li>
-</ul>
-<pre>ipv6 unicast-routing                     ! включает маршрутизацию IPv6
+
+<h4>Как хост получает адрес</h4>
+<div class="scroll"><table><thead><tr><th>Способ</th><th>Расшифровка</th><th>Префикс и шлюз</th><th>Interface ID</th><th>Сервер ведёт учёт адресов?</th></tr></thead><tbody>
+<tr><td>Статический</td><td>Вручную</td><td>Вручную</td><td>Вручную</td><td>—</td></tr>
+<tr><td><b>SLAAC</b></td><td>Stateless Address Autoconfiguration — автонастройка без сохранения состояния</td><td>Из RA маршрутизатора</td><td>Сам: EUI-64 или случайно</td><td><b>Нет</b></td></tr>
+<tr><td>SLAAC + stateless DHCPv6</td><td>DHCPv6 без сохранения состояния</td><td>Из RA</td><td>Сам; сервер даёт только DNS и другие параметры</td><td>Нет</td></tr>
+<tr><td>Stateful DHCPv6</td><td>DHCPv6 с сохранением состояния</td><td>Шлюз — из RA</td><td>От сервера</td><td>Да</td></tr>
+</tbody></table></div>
+<p><b>EUI-64</b> (Extended Unique Identifier) строит Interface ID из MAC: MAC делится пополам, в середину вставляется FFFE, 7-й бит первого байта инвертируется.</p>
+<pre>1C-6F-65-C2-BD-F8 → 1C6F65 | C2BDF8 → 1C6F:65FF:FEC2:BDF8
+1C = 00011100 → инвертируем 7-й бит → 00011110 = 1E
+Interface ID = 1E6F:65FF:FEC2:BDF8</pre>
+
+<h4>Настройка на маршрутизаторе</h4>
+<pre>ipv6 unicast-routing                      ! включает маршрутизацию IPv6; интерфейсы начинают слать RA
 interface g0/0/0
- ipv6 address 2001:db8:a:1::1/64
- ipv6 address fe80::1 link-local        ! удобный адрес шлюза для хостов
+ ipv6 address 2001:db8:a:1::1/64          ! GUA; link-local создастся автоматически
+ ipv6 address fe80::1 link-local          ! удобный адрес шлюза для хостов
  no shutdown</pre>
-<div class="scroll"><table><thead><tr><th>Способ</th><th>Префикс</th><th>Interface ID</th><th>Сервер ведёт учёт</th></tr></thead><tbody>
-<tr><td>SLAAC</td><td>из RA</td><td>сам (EUI-64 или случайно)</td><td>нет</td></tr>
-<tr><td>Stateless DHCPv6</td><td>из RA</td><td>сам; сервер даёт только DNS и т. п.</td><td>нет</td></tr>
-<tr><td>Stateful DHCPv6</td><td>от сервера</td><td>от сервера</td><td>да</td></tr>
-</tbody></table></div>
+<p>Команда <code>ipv6 address</code> сама маршрутизацию не включает: для этого нужна <code>ipv6 unicast-routing</code>.</p>
 </article>
 
 <article class="mod" id="mod-13"><h3>13. ICMP</h3>
+<p class="lead">IP не сообщает о проблемах доставки. Эту обратную связь даёт ICMP, и на нём построены ping и traceroute.</p>
+<p><b>ICMP</b> (Internet Control Message Protocol — протокол управляющих сообщений Интернета) работает на <b>сетевом уровне</b> и вкладывается прямо в IP: в IPv4 Protocol = 1, в IPv6 Next Header = 58 (ICMPv6). Он только <b>сообщает</b> о проблемах и доставку не гарантирует.</p>
+<div class="scroll"><table><thead><tr><th>Сообщение</th><th>ICMPv4</th><th>ICMPv6</th><th>Когда отправляется</th></tr></thead><tbody>
+<tr><td>Echo Request / Echo Reply</td><td>да</td><td>да</td><td>ping: проверка доступности узла</td></tr>
+<tr><td>Destination Unreachable</td><td>да</td><td>да</td><td>Недостижима сеть, узел, протокол или порт: например, у маршрутизатора нет маршрута</td></tr>
+<tr><td>Time Exceeded</td><td>да</td><td>да</td><td>TTL (Hop Limit) дошёл до 0 — на этом построен traceroute</td></tr>
+<tr><td>Redirect</td><td>да</td><td>да</td><td>Есть лучший следующий узел</td></tr>
+<tr><td>Packet Too Big</td><td>—</td><td>да</td><td>Маршрутизаторы IPv6 не фрагментируют: они сообщают источнику MTU канала. Так работает <b>PMTUD</b> (Path MTU Discovery — определение MTU пути).</td></tr>
+<tr><td>RS, RA, NS, NA</td><td>—</td><td>да</td><td>Neighbor Discovery и SLAAC (см. модуль 9)</td></tr>
+</tbody></table></div>
+
+<h4>ping</h4>
+<div class="scroll"><table><thead><tr><th>Шаг проверки</th><th>Что проверяет</th></tr></thead><tbody>
+<tr><td><code>ping 127.0.0.1</code> или <code>ping ::1</code></td><td>Стек TCP/IP самого хоста (не кабель и не сеть)</td></tr>
+<tr><td><code>ping</code> своего IP</td><td>Настройку сетевого адаптера</td></tr>
+<tr><td><code>ping</code> шлюза по умолчанию</td><td>Связь внутри LAN и доступность шлюза</td></tr>
+<tr><td><code>ping</code> удалённого IP</td><td>Связь через маршрутизаторы</td></tr>
+<tr><td><code>ping</code> удалённого <b>имени</b></td><td>Дополнительно работу DNS — следующий шаг после успешного ping по IP</td></tr>
+</tbody></table></div>
 <ul>
-<li>ICMP работает на <b>сетевом уровне</b> и вкладывается прямо в IP (protocol = 1). Основные сообщения: echo request/reply (ping), destination unreachable (недостижима сеть, узел или порт), time exceeded (TTL истёк — на этом построен traceroute). В ICMPv6 ещё есть RS/RA и NS/NA.</li>
-<li>«Reply from 192.168.1.1: Destination host unreachable» означает, что у маршрутизатора на пути нет маршрута к адресату.</li>
-<li><b>Последовательность проверки:</b> <code>ping 127.0.0.1</code> → свой IP → шлюз → удалённый IP → <b>удалённое имя</b>. Последний шаг проверяет DNS.</li>
-<li><b>traceroute / tracert</b> показывает хопы и RTT, по нему видно, где обрывается путь. Маршрутизатор отправляет его с IP выходного интерфейса. В выводе с 4 строками до 192.168.100.1 связь есть и до цели 4 хопа, а первый хоп — это шлюз.</li>
+<li>Символы ping в IOS: <code>!</code> — ответ получен, <code>.</code> — тайм-аут, <code>U</code> — адресат недостижим. «Reply from 192.168.1.1: Destination host unreachable» означает, что у маршрутизатора 192.168.1.1 нет маршрута к адресату.</li>
+<li>Если пингуется IP, но не имя, проблема в <b>DNS</b>. Если пингуется локальная сеть, но не Интернет, проблема со <b>шлюзом по умолчанию</b>.</li>
 </ul>
+
+<h4>traceroute и tracert</h4>
+<p>Отправляют пакеты с TTL = 1, 2, 3… Каждый маршрутизатор на пути обнуляет TTL и отвечает Time Exceeded, так выясняется путь хоп за хопом вместе с <b>RTT</b> (Round-Trip Time — время туда и обратно). На каждый хоп по 3 пробы, отсюда три значения времени. Утилита показывает, <b>где именно</b> пакет теряется или задерживается.</p>
+<div class="scroll"><table><thead><tr><th>Утилита</th><th>Где</th><th>Что отправляет</th></tr></thead><tbody>
+<tr><td><code>tracert</code></td><td>Windows</td><td>ICMP Echo Request</td></tr>
+<tr><td><code>traceroute</code></td><td>Cisco IOS, Linux</td><td>UDP на высокие порты</td></tr>
+</tbody></table></div>
 <ul>
-<li>ICMP ничего не гарантирует, он только сообщает о проблемах. В IPv6 ICMP помечается как Next Header = 58.</li>
-<li><b>Packet Too Big</b> (ICMPv6): маршрутизаторы IPv6 не фрагментируют пакеты, а сообщают источнику MTU канала. Так работает Path MTU Discovery.</li>
-<li>Символы ping в IOS: <code>!</code> — успех, <code>.</code> — тайм-аут, <code>U</code> — адресат недостижим. В traceroute: <code>*</code> — нет ответа, <code>!H</code> или <code>U</code> — нет маршрута.</li>
-<li><code>tracert</code> (Windows) отправляет ICMP Echo, <code>traceroute</code> (IOS, Linux) — UDP. На каждый хоп по 3 пробы, отсюда три значения времени. Максимальный TTL в задаче — это номер хопа, на котором пришёл ответ от цели.</li>
-<li>Если локальная сеть пингуется, а Интернет нет, проверяйте шлюз по умолчанию.</li>
+<li>В выводе: <code>*</code> — нет ответа (тайм-аут или фильтрация); <code>!H</code> или <code>U</code> — нет маршрута; первая строка — шлюз по умолчанию. Маршрутизатор отправляет traceroute с IP выходного интерфейса.</li>
+<li>Если до 192.168.100.1 четыре строки, связь есть и до цели 4 хопа. Среднее время из вывода не вычисляется, а о качестве видеосвязи по нему судить нельзя. Максимальный TTL в задаче — номер хопа, на котором ответила цель.</li>
 </ul>
 </article>
 <section class="gh" data-g="5"><h2>Модули 14–15</h2><button type="button" class="ghost" data-start="5">Мини-экзамен по модулям 14–15</button></section>
 
 <article class="mod" id="mod-14"><h3>14. Транспортный уровень <span class="en">Transport Layer</span></h3>
+<p class="lead">Связь «процесс — процесс»: данные разбиваются на сегменты, приложения различаются по портам, а при необходимости обеспечивается надёжность.</p>
+<p><b>Задачи транспортного уровня:</b></p>
 <ul>
-<li><b>Функции:</b> отслеживает отдельные диалоги, сегментирует и собирает данные, различает приложения по <b>портам</b> (мультиплексирование и демультиплексирование), передаёт данные приложений с нужным качеством обслуживания. Выбор маршрута — это уже сетевой уровень.</li>
+<li>отслеживать отдельные диалоги между приложениями;</li>
+<li>сегментировать данные и собирать их у получателя;</li>
+<li>добавлять заголовок с номерами портов;</li>
+<li>определять нужное приложение по порту — <b>мультиплексирование</b> (много приложений по одной сети) и демультиплексирование;</li>
+<li>передавать данные приложений с нужным качеством обслуживания.</li>
 </ul>
-<div class="scroll"><table><thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead><tbody>
-<tr><td>Соединение</td><td>Устанавливается: 3-way handshake SYN → SYN-ACK → ACK</td><td>Без соединения</td></tr>
-<tr><td>Сервис</td><td>Надёжный упорядоченный <b>поток байтов</b>, гарантия доставки и целостности</td><td>Отдельные датаграммы без гарантий</td></tr>
-<tr><td>Механизмы</td><td>Порядковые номера, подтверждения, повторы, управление потоком и перегрузкой (<b>sliding window</b>)</td><td>Нет упорядочивания и управления потоком; ошибки обрабатывает прикладной уровень</td></tr>
-<tr><td>Заголовок</td><td>20 байт</td><td>8 байт (порты, длина, checksum)</td></tr>
-<tr><td>Кому подходит</td><td>HTTP, FTP, SMTP, SSH</td><td>VoIP, видео, DNS, DHCP, TFTP — где нужна скорость, а гарантия не важна</td></tr>
+<p>Выбор маршрута и обмен маршрутной информацией — это уже сетевой уровень.</p>
+
+<h4>TCP против UDP</h4>
+<div class="scroll"><table><thead><tr><th></th><th><b>TCP</b> — Transmission Control Protocol</th><th><b>UDP</b> — User Datagram Protocol</th></tr></thead><tbody>
+<tr><td>Соединение</td><td>Устанавливается (трёхстороннее рукопожатие)</td><td>Нет (connectionless)</td></tr>
+<tr><td>Вид передачи</td><td>Надёжный упорядоченный <b>поток байтов</b></td><td>Отдельные датаграммы</td></tr>
+<tr><td>Надёжность</td><td>Подтверждения, повторная отправка, сборка по порядку</td><td>Нет: best effort</td></tr>
+<tr><td>Управление потоком</td><td>Да, окно (window)</td><td>Нет</td></tr>
+<tr><td>Заголовок</td><td>20 байт</td><td>8 байт: порт источника, порт назначения, длина, контрольная сумма</td></tr>
+<tr><td>Скорость и накладные расходы</td><td>Медленнее, больше служебных данных</td><td>Быстрее, минимум служебных данных</td></tr>
+<tr><td>Кто использует</td><td>HTTP, HTTPS, FTP, SMTP, POP3, IMAP, SSH, Telnet — где важна каждая доставленная единица</td><td><b>VoIP</b> (Voice over IP — голос по IP), видео, DNS, DHCP, TFTP, SNMP — где важна скорость, а гарантия не нужна</td></tr>
 </tbody></table></div>
 <ul>
 <li><b>Общее у TCP и UDP:</b> номера портов и контрольная сумма.</li>
-<li><b>Sequence number</b> — номер <b>первого байта данных</b> в сегменте. По порядковым номерам получатель собирает сегменты в правильном порядке и находит потерянные.</li>
-<li><b>Порты:</b> well-known 0–1023, registered 1024–49151, динамические 49152–65535. Клиент берёт динамический порт источника, а ответ сервера приходит на этот же порт (в поле «порт назначения»). Так стек понимает, какому из открытых браузеров адресован ответ. Сокет = IP + порт.</li>
+<li><b>Почему голос по UDP:</b> потерянный кусок разговора бесполезно отправлять заново — он уже опоздал. Если часть VoIP-разговора или трансляции потерялась, передача продолжается без неё.</li>
+<li>У UDP есть контрольная сумма, но повреждённую датаграмму он просто отбрасывает. Обнаружение и исправление ошибок, порядок и управление потоком при необходимости берёт на себя прикладной уровень.</li>
 </ul>
-<div class="scroll"><table class="num"><thead><tr><th>Порт</th><th>Протокол</th><th>Транспорт</th></tr></thead><tbody>
-<tr><td>20, 21</td><td>FTP</td><td>TCP</td></tr><tr><td>22</td><td>SSH</td><td>TCP</td></tr><tr><td>23</td><td>Telnet</td><td>TCP</td></tr><tr><td>25</td><td>SMTP</td><td>TCP</td></tr><tr><td>53</td><td>DNS</td><td>UDP, TCP</td></tr><tr><td>67, 68</td><td>DHCP</td><td>UDP</td></tr><tr><td>69</td><td>TFTP</td><td>UDP</td></tr><tr><td>80</td><td>HTTP</td><td>TCP</td></tr><tr><td>110</td><td>POP3</td><td>TCP</td></tr><tr><td>143</td><td>IMAP</td><td>TCP</td></tr><tr><td>443</td><td>HTTPS</td><td>TCP</td></tr>
+
+<h4>Как TCP обеспечивает надёжность</h4>
+<div class="scroll"><table><thead><tr><th>Поле или механизм</th><th>Что делает</th></tr></thead><tbody>
+<tr><td><b>Sequence number</b> — порядковый номер</td><td>Номер <b>первого байта данных</b> сегмента. По нему получатель собирает сегменты в правильном порядке и находит потерянные.</td></tr>
+<tr><td><b>Acknowledgment number</b> — номер подтверждения</td><td>Номер следующего ожидаемого байта: ack = seq + длина данных (250 + 56 = 306)</td></tr>
+<tr><td>Retransmission — повторная передача</td><td>Неподтверждённое отправляется снова</td></tr>
+<tr><td><b>Window size</b> — размер окна (sliding window)</td><td>Сколько байт можно отправить без подтверждения. Получатель уменьшает окно при перегрузке. По учебнику ITN это ответ и на «управление потоком», и на «предотвращение перегрузки» (congestion avoidance).</td></tr>
+<tr><td><b>MSS</b> — Maximum Segment Size</td><td>Максимальный размер данных в сегменте (обычно 1460 байт для Ethernet)</td></tr>
+<tr><td>Флаги</td><td><b>SYN</b> (synchronize — начать соединение), <b>ACK</b> (acknowledgment — подтверждение), <b>FIN</b> (finish — закончить), RST (reset — сброс), PSH (push — передать сразу), URG (urgent — срочно)</td></tr>
+</tbody></table></div>
+<pre>Установление соединения (3-way handshake):
+Клиент → SYN            seq = ISN (случайный начальный номер)
+Сервер → SYN + ACK      ack = ISN + 1
+Клиент → ACK
+Завершение: FIN → ACK → FIN → ACK (каждая сторона закрывает своё направление)</pre>
+
+<h4>Порты</h4>
+<div class="scroll"><table><thead><tr><th>Диапазон</th><th>Название</th><th>Кто использует</th></tr></thead><tbody>
+<tr><td>0–1023</td><td>Well-known — общеизвестные</td><td>Стандартные службы на серверах</td></tr>
+<tr><td>1024–49151</td><td>Registered — зарегистрированные</td><td>Приложения производителей</td></tr>
+<tr><td>49152–65535</td><td>Dynamic / private — динамические</td><td>Клиенты: случайный порт источника на время сеанса</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Рукопожатие:</b> клиент шлёт SYN с seq = ISN, сервер отвечает SYN+ACK с ack = ISN + 1, клиент подтверждает ACK. Закрытие соединения — 4 шага: FIN, ACK, FIN, ACK.</li>
-<li><b>ack = seq + длина данных.</b> Например, seq = 250 и 56 байт данных дают ack = 306.</li>
-<li><b>Sliding window</b> — ответ Cisco на вопрос о congestion avoidance в ITN. Строго говоря, окно получателя — это управление потоком, а окно перегрузки (cwnd) появляется в следующих курсах.</li>
-<li>У UDP есть контрольная сумма, но повреждённую датаграмму он просто отбрасывает: не подтверждает, не повторяет и не упорядочивает. Восстановление — дело приложения. Если часть VoIP-разговора или трансляции потерялась, передача продолжается без неё.</li>
-<li>Пара сокетов (IP и порт обеих сторон) однозначно определяет соединение. Ещё порты: 161/162 — SNMP (UDP), 514 — Syslog (UDP), 445 — SMB (TCP).</li>
+<li>Клиент берёт случайный порт источника. Сервер отвечает на этот же порт, указывая его как <b>порт назначения</b>. Так стек понимает, какому из трёх открытых браузеров предназначен ответ.</li>
+<li><b>Сокет</b> = IP-адрес + порт. Пара сокетов (клиента и сервера) однозначно определяет соединение. Номера портов в заголовке нужны, чтобы получатель передал данные нужному приложению.</li>
+<li><code>netstat</code> показывает активные TCP-соединения.</li>
 </ul>
+<div class="scroll"><table class="num"><thead><tr><th>Порт</th><th>Протокол</th><th>Транспорт</th><th>Для чего</th></tr></thead><tbody>
+<tr><td>20 / 21</td><td>FTP</td><td>TCP</td><td>Передача файлов: 21 — управление, 20 — данные</td></tr>
+<tr><td>22</td><td>SSH</td><td>TCP</td><td>Защищённый удалённый доступ</td></tr>
+<tr><td>23</td><td>Telnet</td><td>TCP</td><td>Незащищённый удалённый доступ</td></tr>
+<tr><td>25</td><td>SMTP</td><td>TCP</td><td>Отправка почты</td></tr>
+<tr><td>53</td><td>DNS</td><td>UDP, TCP</td><td>Имена → IP</td></tr>
+<tr><td>67 / 68</td><td>DHCP</td><td>UDP</td><td>67 — сервер, 68 — клиент</td></tr>
+<tr><td>69</td><td>TFTP</td><td>UDP</td><td>Простая передача файлов (образы IOS)</td></tr>
+<tr><td>80</td><td>HTTP</td><td>TCP</td><td>Веб</td></tr>
+<tr><td>110</td><td>POP3</td><td>TCP</td><td>Получение почты</td></tr>
+<tr><td>143</td><td>IMAP</td><td>TCP</td><td>Получение почты с хранением на сервере</td></tr>
+<tr><td>161 / 162</td><td>SNMP</td><td>UDP</td><td>Мониторинг устройств</td></tr>
+<tr><td>443</td><td>HTTPS</td><td>TCP</td><td>Защищённый веб</td></tr>
+<tr><td>445</td><td>SMB</td><td>TCP</td><td>Общие файлы и принтеры Windows</td></tr>
+<tr><td>514</td><td>Syslog</td><td>UDP</td><td>Журналы событий</td></tr>
+</tbody></table></div>
+<div class="key"><b>В тесте</b><ul><li>TCP предоставляет передачу потоком с гарантированной доставкой и целостностью. Sequence number — номер первого байта в сегменте.</li><li>UDP выбирают, когда нужна быстрая доставка и не нужна гарантия. Пакет на порт 80 — запрос HTTP, а не SMTP, DNS или DHCP.</li></ul></div>
 </article>
 
 <article class="mod" id="mod-15"><h3>15. Прикладной уровень <span class="en">Application Layer</span></h3>
+<p class="lead">Протоколы, с которыми напрямую работают программы пользователя: веб, почта, DNS, DHCP, передача файлов.</p>
+<div class="scroll"><table><thead><tr><th>Уровень OSI</th><th>Задача</th><th>Примеры</th></tr></thead><tbody>
+<tr><td>7 — прикладной</td><td>Интерфейс между приложением и сетью</td><td>HTTP, DNS, SMTP, FTP</td></tr>
+<tr><td>6 — представления</td><td>Форматирование данных, <b>сжатие</b>, <b>шифрование</b></td><td>JPEG, GIF, PNG, MP3, MPEG, TLS</td></tr>
+<tr><td>5 — сеансовый</td><td>Создание, поддержание и завершение диалогов (сеансов)</td><td>—</td></tr>
+</tbody></table></div>
 <ul>
-<li>Прикладной уровень TCP/IP объединяет три уровня OSI: прикладной, <b>представления</b> (форматирование, <b>сжатие</b>, <b>шифрование</b>) и сеансовый (управление диалогами).</li>
-<li><b>Peer-to-peer:</b> ресурсы делятся без выделенного сервера, любое устройство может быть и клиентом, и сервером. Загрузка файла на сервер издательства — это клиент–сервер.</li>
-<li><b>HTTP:</b> <code>GET</code> запрашивает страницу, <code>POST</code> и <code>PUT</code> отправляют данные на сервер; HTTPS — шифрованный вариант.</li>
-<li><b>Почта:</b> <b>SMTP</b> — клиент отправляет письмо на сервер, серверы пересылают письма друг другу (порт 25). SMTP не даёт удалённого доступа (это Telnet), не шифрует доступ (это SSH) и не служит для чата. <b>POP3</b> скачивает письма с сервера, <b>IMAP</b> оставляет копии на сервере.</li>
-<li><b>DNS</b> преобразует имя (URL) в IP-адрес. Иерархия: корень → домен верхнего уровня (<b>.com</b>, .ru) → домен второго уровня. Если по IP сайт открывается, а по имени нет, проблема в DNS; проверяют её через <code>nslookup</code>.</li>
-<li><b>DHCP:</b> Discover → Offer → Request → Ack (DORA), адрес выдаётся в аренду. Если ПК отключить, по истечении аренды адрес вернётся в пул. Беспроводной хост тоже получает адрес по DHCP.</li>
-<li><b>Файлы:</b> FTP (порты 20 и 21, два соединения), SMB (общие ресурсы Windows).</li>
+<li><b>Клиент–сервер:</b> загрузка главы книги на файловый сервер издательства. <b>P2P:</b> любое устройство может быть клиентом и сервером, ресурсы делятся без выделенного сервера (BitTorrent, обмен файлами между двумя ПК).</li>
 </ul>
+
+<h4>Веб</h4>
 <ul>
-<li><b>Записи DNS:</b> A — имя → IPv4, AAAA — имя → IPv6, CNAME — псевдоним, MX — почтовый сервер домена, NS — DNS-сервер зоны. DNS распределённый, а серверы кэшируют ответы. Локальный кэш Windows показывает <code>ipconfig /displaydns</code>.</li>
-<li>HTTP работает поверх TCP, потому что нужна надёжная доставка.</li>
-<li><b>FTP:</b> управляющее соединение (команды на весь сеанс) идёт на порт сервера <b>21</b>, данные — на порт <b>20</b> (в активном режиме); клиент берёт случайный порт. <b>TFTP</b> — UDP 69, без соединения и без аутентификации.</li>
-<li><b>DHCP подробнее:</b> OFFER — только предложение, разрешает пользоваться адресом <b>ACK</b>. REQUEST отправляется широковещательно, чтобы все серверы узнали, чьё предложение принято. DHCP в большой сети уменьшает число ошибок настройки и нагрузку на персонал. Stateless DHCPv6 даёт только доп. параметры (адрес — через SLAAC), stateful выдаёт всё.</li>
-<li>IMAP хранит письма на сервере и синхронизирует устройства, POP3 скачивает их и удаляет с сервера.</li>
+<li><b>URL</b> (Uniform Resource Locator — адрес ресурса): http://www.cisco.com/index.html — протокол, имя сервера, файл. Страницы пишутся на <b>HTML</b> (HyperText Markup Language).</li>
+<li><b>HTTP</b> — порт 80, <b>HTTPS</b> (HTTP Secure) — порт 443, HTTP поверх <b>TLS</b> (Transport Layer Security — шифрование). HTTP работает поверх TCP, потому что страница должна дойти целиком.</li>
+<li>Методы: <b>GET</b> — запросить страницу или данные; <b>POST</b> и <b>PUT</b> — отправить или загрузить данные на сервер.</li>
 </ul>
+
+<h4>Электронная почта</h4>
+<div class="scroll"><table><thead><tr><th>Протокол</th><th>Расшифровка</th><th>Порт</th><th>Что делает</th></tr></thead><tbody>
+<tr><td><b>SMTP</b></td><td>Simple Mail Transfer Protocol — простой протокол передачи почты</td><td>25</td><td><b>Отправка</b>: клиент → сервер и сервер → сервер. Удалённого доступа, шифрованного доступа и чата не даёт.</td></tr>
+<tr><td><b>POP3</b></td><td>Post Office Protocol v3 — протокол почтового отделения</td><td>110</td><td>Получение: скачивает письма и обычно <b>удаляет с сервера</b></td></tr>
+<tr><td><b>IMAP</b></td><td>Internet Message Access Protocol — протокол доступа к сообщениям</td><td>143</td><td>Получение: письма <b>остаются на сервере</b>, синхронизация между устройствами</td></tr>
+</tbody></table></div>
+
+<h4>DNS</h4>
+<p><b>DNS</b> (Domain Name System — система доменных имён) переводит имя (www.cisco.com) в IP-адрес. Без DNS пришлось бы помнить IP каждого сайта.</p>
+<ul>
+<li><b>Иерархия:</b> корень (.) → <b>TLD</b> (Top-Level Domain — домен верхнего уровня: .com, .org, .ru) → домен второго уровня (cisco.com) → имя хоста (www.cisco.com). TLD — это именно «.com», а не cisco.com.</li>
+<li>Система распределённая: ни один сервер не хранит всю базу. Серверы <b>кэшируют</b> недавние ответы, чтобы отвечать быстрее и меньше нагружать сеть. Локальный кэш Windows показывает <code>ipconfig /displaydns</code>, очищает — <code>ipconfig /flushdns</code>.</li>
+<li><b>Записи DNS:</b>
+  <ul>
+  <li>A — имя → IPv4;</li>
+  <li>AAAA — имя → IPv6;</li>
+  <li>CNAME (Canonical Name) — псевдоним;</li>
+  <li>MX (Mail Exchange) — почтовый сервер домена;</li>
+  <li>NS (Name Server) — DNS-сервер зоны.</li>
+  </ul></li>
+<li><code>nslookup</code> напрямую опрашивает DNS-сервер — так проверяют разрешение имён. Если сайт открывается по IP, но не по имени, проблема в DNS.</li>
+</ul>
+
+<h4>DHCP</h4>
+<p><b>DHCP</b> (Dynamic Host Configuration Protocol) автоматически выдаёт хостам IP, маску, шлюз и DNS <b>в аренду</b> (lease) на время. В большой сети это даёт меньше ошибок настройки и меньше работы персоналу. Беспроводные и проводные клиенты получают адрес одинаково.</p>
+<pre>1. DHCPDISCOVER  клиент → broadcast   «есть DHCP-сервер?»
+2. DHCPOFFER     сервер → клиент      «предлагаю адрес» (ещё не закреплён)
+3. DHCPREQUEST   клиент → broadcast   «беру этот адрес у этого сервера»
+4. DHCPACK       сервер → клиент      «подтверждаю аренду» — теперь можно пользоваться</pre>
+<ul>
+<li>Схему запоминают как <b>DORA</b>. REQUEST широковещательный, чтобы все серверы узнали, чьё предложение принято.</li>
+<li>Если ПК отключили, по истечении аренды адрес вернётся в пул. Если сервер недоступен, Windows назначит себе адрес 169.254.x.x (APIPA).</li>
+<li><b>DHCPv6:</b> stateless — адрес через SLAAC, сервер даёт только DNS и параметры; stateful — сервер выдаёт адрес и ведёт учёт.</li>
+</ul>
+
+<h4>Передача файлов</h4>
+<div class="scroll"><table><thead><tr><th>Протокол</th><th>Расшифровка</th><th>Порт и транспорт</th><th>Особенности</th></tr></thead><tbody>
+<tr><td><b>FTP</b></td><td>File Transfer Protocol</td><td>TCP 21 и 20</td><td>Два соединения: управляющее (команды на весь сеанс) на порт сервера 21, данные — на порт 20 (в активном режиме). Клиент берёт случайный порт. Требует логин.</td></tr>
+<tr><td><b>TFTP</b></td><td>Trivial FTP — простой FTP</td><td>UDP 69</td><td>Без соединения и без аутентификации; используется для образов IOS и конфигураций</td></tr>
+<tr><td><b>SMB</b></td><td>Server Message Block</td><td>TCP 445</td><td>Общие папки и принтеры в сетях Windows</td></tr>
+</tbody></table></div>
+<div class="key"><b>В тесте</b><ul><li>HTTP GET запрашивает HTML-страницу. Имя в IP переводит DNS. Пример TLD — .com.</li><li>Задачи уровня представления — сжатие и шифрование.</li></ul></div>
 </article>
 
 <section class="gh" data-g="6"><h2>Модули 16–17</h2><button type="button" class="ghost" data-start="6">Мини-экзамен по модулям 16–17</button></section>
 
 <article class="mod" id="mod-16"><h3>16. Основы сетевой безопасности <span class="en">Network Security Fundamentals</span></h3>
+<p class="lead">Какие бывают уязвимости, угрозы и атаки и как защищают сеть и сами устройства.</p>
+
+<h4>Уязвимости и угрозы</h4>
+<ul>
+<li><b>Уязвимости</b> бывают:
+  <ul>
+  <li>технологические — слабости протоколов, ОС и оборудования;</li>
+  <li>конфигурационные — простые пароли, настройки по умолчанию, лишние службы;</li>
+  <li>политики безопасности — нет правил или их не соблюдают.</li>
+  </ul></li>
+<li><b>Физические угрозы:</b> оборудованию (кража, порча), окружающей среды (температура, влажность), электрические (скачки напряжения), обслуживания (неправильное обращение).</li>
+<li><b>Последствия атак:</b> кража информации, потеря или подмена данных, <b>кража личности</b> (identity theft — использование украденных учётных данных для доступа к личной информации), отказ в обслуживании.</li>
+<li><b>Источники атак:</b> внешние (Интернет), внутренние (USB-флешки, личные устройства), инсайдеры (сотрудники).</li>
+</ul>
 <div class="scroll"><table><thead><tr><th>Вредоносное ПО</th><th>Признак</th></tr></thead><tbody>
-<tr><td>Вирус</td><td>Внедряется в легитимную программу и распространяется при её запуске, нужно действие пользователя</td></tr>
-<tr><td>Червь (worm)</td><td>Сам распространяется по сети через уязвимости и забивает канал, поэтому замедляет сеть</td></tr>
-<tr><td>Троян</td><td>Маскируется под полезную программу, например под видеоигру</td></tr>
+<tr><td><b>Вирус</b> (virus)</td><td>Внедряется в программу или файл и распространяется при запуске; нужно действие пользователя</td></tr>
+<tr><td><b>Червь</b> (worm)</td><td>Сам распространяется по сети через уязвимости и забивает канал, поэтому замедляет сеть</td></tr>
+<tr><td><b>Троян</b> (Trojan horse)</td><td>Маскируется под полезную программу, например игру, и открывает доступ злоумышленнику</td></tr>
+<tr><td>Spyware, adware</td><td>Шпионское ПО (скрытый сбор данных) и рекламное ПО</td></tr>
+<tr><td>Ransomware</td><td>Шифрует данные и требует выкуп</td></tr>
+<tr><td>Zero-day</td><td>Атака через уязвимость, для которой ещё нет исправления</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Атака</th><th>Суть</th></tr></thead><tbody>
+<tr><td><b>Reconnaissance</b> — разведка</td><td>Сбор сведений: интернет-запросы, ping sweep (опрос диапазона адресов), сканирование портов</td></tr>
+<tr><td><b>Access</b> — атаки доступа</td><td>Подбор пароля (перебор — brute force, по словарю), злоупотребление доверием, перенаправление портов, MITM</td></tr>
+<tr><td><b>DoS / DDoS</b></td><td>Denial of Service / Distributed DoS — отказ в обслуживании: перегрузка сервиса запросами; DDoS — сразу со многих заражённых машин (ботнет)</td></tr>
+<tr><td>Spoofing — подмена</td><td>Подделка IP, MAC, ARP или DNS</td></tr>
+<tr><td>Социальная инженерия, фишинг, спам</td><td>Обман людей; сеть они не замедляют</td></tr>
+</tbody></table></div>
+
+<h4>Защита</h4>
+<ul>
+<li><b>Эшелонированная защита</b> (defense-in-depth): несколько уровней защиты сразу. Плюс резервные копии, обновления и исправления, обучение пользователей.</li>
+<li><b>AAA</b> — три функции контроля доступа:
+  <ul>
+  <li><b>Authentication</b> (аутентификация) — кто ты: логин и пароль, сертификат;</li>
+  <li><b>Authorization</b> (авторизация) — что тебе разрешено: права «только чтение» или «изменение»;</li>
+  <li><b>Accounting</b> (учёт) — что ты делал: журнал действий.</li>
+  </ul>
+  Централизованно реализуется серверами <b>RADIUS</b> или <b>TACACS+</b>.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th>Межсетевой экран (firewall)</th><th>Что проверяет</th></tr></thead><tbody>
+<tr><td>Packet filtering — фильтрация пакетов</td><td>IP-адреса и порты</td></tr>
+<tr><td>Application filtering — фильтрация приложений</td><td>Какие приложения разрешены (по портам)</td></tr>
+<tr><td>URL filtering — фильтрация URL</td><td>Адреса и ключевые слова сайтов</td></tr>
+<tr><td><b>SPI</b> — Stateful Packet Inspection, инспекция с отслеживанием состояния</td><td>Пропускает входящие пакеты, только если это законные ответы на запросы внутренних хостов</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Атаки:</b> разведка (ping sweep, сканирование портов), атаки доступа (подбор паролей, man-in-the-middle), DoS и DDoS. Фишинг и спам относятся к социальной инженерии, сеть они не замедляют.</li>
-<li><b>Кража личности</b> — использование украденных учётных данных для доступа к личной информации. Не путать с межсетевым экраном, VPN и IPS.</li>
-<li><b>AAA:</b> Authentication — кто ты; <b>Authorization</b> — что тебе разрешено (права «только чтение» или «изменение»); Accounting — учёт действий.</li>
-<li><b>Межсетевые экраны:</b> фильтрация пакетов, приложений и URL; <b>stateful packet inspection</b> пропускает входящие пакеты, только если это законные ответы на запросы внутренних хостов.</li>
+<li><b>DMZ</b> (Demilitarized Zone — демилитаризованная зона) — отдельный сегмент для публичных серверов (веб, почта), изолированный и от Интернета, и от внутренней сети.</li>
+<li><b>IDS</b> (Intrusion Detection System) обнаруживает атаки и сообщает о них. <b>IPS</b> (Intrusion Prevention System) ещё и блокирует их. Endpoint security — защита самих хостов.</li>
 </ul>
-<pre>security passwords min-length 8
+
+<h4>Беспроводная безопасность</h4>
+<div class="scroll"><table><thead><tr><th>Протокол</th><th>Расшифровка</th><th>Шифрование</th><th>Оценка</th></tr></thead><tbody>
+<tr><td><b>WEP</b></td><td>Wired Equivalent Privacy</td><td>RC4 со статичными ключами</td><td>Легко взламывается, не использовать</td></tr>
+<tr><td><b>WPA</b></td><td>Wi-Fi Protected Access</td><td><b>TKIP</b> (Temporal Key Integrity Protocol): ключи генерируются динамически при каждом подключении клиента</td><td>Лучше WEP, устарел</td></tr>
+<tr><td><b>WPA2</b></td><td>Wi-Fi Protected Access 2</td><td><b>AES</b> (Advanced Encryption Standard)</td><td>Рекомендуется</td></tr>
+<tr><td><b>WPA3</b></td><td>Wi-Fi Protected Access 3</td><td><b>SAE</b> (Simultaneous Authentication of Equals)</td><td>Современный стандарт</td></tr>
+</tbody></table></div>
+<p>Опасные настройки домашнего роутера по умолчанию — рассылка <b>SSID</b> (Service Set Identifier — имя сети) и стандартный пароль администратора. Фильтрация по MAC и скрытие SSID — слабая защита: MAC легко подделать, а SSID виден в кадрах.</p>
+
+<h4>Защита устройств (hardening)</h4>
+<pre>security passwords min-length 8           ! минимальная длина паролей
+enable secret class
 service password-encryption
-login block-for 60 attempts 5 within 60   ! защита от подбора пароля
+login block-for 60 attempts 5 within 60   ! 5 ошибок за 60 с — блок входа на 60 с (против перебора)
 ip domain-name lab.local
 crypto key generate rsa general-keys modulus 1024
 username admin secret Str0ng!
+ip ssh version 2
 line vty 0 15
- transport input ssh          ! только SSH: удалённый доступ шифруется
+ transport input ssh                       ! только SSH: удалённый доступ шифруется
  login local
- exec-timeout 5</pre>
-<p>Скрыть логин, пароль и содержимое сеанса при удалённом подключении к CLI позволяет только <b>SSH</b>.</p>
-<ul>
-<li><b>Последствия атак:</b> кража информации, потеря или подмена данных, кража личности, отказ в обслуживании. <b>Источники атак:</b> внешние (Интернет), внутренние (USB-флешки, личные устройства), инсайдеры.</li>
-<li><b>Ещё вредоносное ПО:</b> spyware и adware (скрытый сбор данных, реклама), ransomware (шифрует данные ради выкупа), zero-day (атака до выхода исправления). Атаки: подмена (spoofing) IP, MAC, ARP и DNS; подбор пароля (перебор, словарь); социальная инженерия.</li>
-<li><b>Accounting</b> в AAA — отслеживание действий пользователя; authentication — подтверждение личности.</li>
-<li><b>Wi-Fi:</b> WEP легко взломать; WPA (TKIP) генерирует динамические ключи при каждом подключении; WPA2 (AES) рекомендуется; WPA3 (SAE) — современный стандарт. Опасные настройки домашнего роутера по умолчанию: рассылка SSID и стандартный пароль администратора. Фильтрация по MAC и скрытие SSID — слабая защита.</li>
-<li><b>Ещё меры:</b> выключать неиспользуемые порты (<code>shutdown</code>), <code>switchport port-security</code>. <code>exec-timeout</code> закрывает брошенную сессию, а <code>login block-for</code> защищает от подбора пароля. DMZ — изолированный сегмент для публичных серверов.</li>
-</ul>
+ exec-timeout 5                            ! выход из брошенной сессии через 5 минут
+interface range fa0/10 - 24
+ shutdown                                  ! выключить неиспользуемые порты
+interface fa0/5
+ switchport port-security                  ! разрешить на порту только известные MAC</pre>
+<p>Ещё одна мера — отключать ненужные службы (<code>no ip http server</code> и другие).</p>
+<div class="key"><b>В тесте</b><ul><li>Права «только чтение» и «изменение» на папку — это <b>authorization</b>. Скрыть логин, пароль и сеанс при удалённом подключении позволяет только SSH.</li><li>Сеть замедлил сторонний сканер — это червь. Вирус, фишинг и спам — нет. Троян — «выглядит как игра».</li><li>Кража личности — использование украденных учётных данных. Межсетевой экран, VPN и IPS — не она.</li></ul></div>
 </article>
 
 <article class="mod" id="mod-17"><h3>17. Построение небольшой сети <span class="en">Build a Small Network</span></h3>
+<p class="lead">Всё вместе: спроектировать, настроить, проверить и найти неисправность в сети небольшой организации.</p>
+
+<h4>Проектирование</h4>
 <ul>
-<li><b>Планирование:</b> стоимость, скорость портов, расширяемость, управляемость, план IP-адресов (статические адреса для серверов и принтеров, DHCP для клиентов), резервирование, QoS для голоса и видео.</li>
-<li><b>Анализ трафика при росте сети:</b> захватывать пакеты на как можно большем числе разных сегментов и в часы пиковой нагрузки (анализатор протоколов, Wireshark).</li>
-<li><b>Baseline</b> — базовый уровень показателей для сравнения. Рост времени отклика ping между хостами указывает на проблему с задержкой.</li>
-<li><b>Команды IOS:</b> <code>show running-config</code>, <code>show interfaces</code> (L1/L2, дуплекс, ошибки), <code>show ip interface brief</code>, <code>show ip route</code>, <code>show arp</code>, <code>show version</code>, <code>show cdp neighbors</code>.</li>
-<li><b>Команды Windows:</b> <code>ipconfig</code>, <code>ipconfig /all</code>, <code>/release</code>, <code>/renew</code>, <code>/displaydns</code>, <code>/flushdns</code>, <code>arp -a</code>, <code>netstat</code>, <code>nslookup</code>, <code>tracert</code>.</li>
-<li><b>Типовые проблемы:</b>
+<li><b>Выбор устройств:</b> стоимость, скорость и типы портов, возможность расширения (модульность), управляемость и функции ОС.</li>
+<li><b>План IP-адресов:</b> адреса распределяются по типам устройств и документируются. Цели: избежать дублирования адресов, контролировать доступ, следить за безопасностью и производительностью. Статические и предсказуемые адреса получают серверы, принтеры и сетевые устройства, а клиенты — адреса по DHCP.</li>
+<li><b>Избыточность</b> (резервирование): дублирование серверов, каналов, коммутаторов, питания, чтобы убрать единую точку отказа.</li>
+<li><b>Управление трафиком:</b> QoS с приоритетами — голос и видео, затем важные транзакции, затем веб и почта.</li>
+<li><b>Иерархическая модель:</b> core (ядро — быстрая магистраль), distribution (распределение — политики, маршрутизация между VLAN), access (доступ — подключение пользователей). В малой сети ядро и распределение часто объединены (collapsed core).</li>
+<li><b>Документация:</b> физическая и логическая топология, таблица адресов, список оборудования (инвентаризация), бюджет.</li>
+</ul>
+
+<h4>Рост сети и анализ трафика</h4>
+<ul>
+<li><b>Анализатор протоколов</b> (например, Wireshark) захватывает пакеты. Для оценки трафика захват делают <b>на как можно большем числе разных сегментов</b> и в <b>часы пиковой нагрузки</b>.</li>
+<li><b>Baseline</b> (базовый уровень) — снимок нормальных показателей сети: загрузка, время отклика, ошибки. Отклонение от него — сигнал проблемы. Рост времени отклика ping между хостами указывает на проблему с <b>задержкой</b> (latency).</li>
+<li><b>Службы мониторинга:</b>
   <ul>
-  <li>Адрес 169.254.x.x (APIPA) — DHCP не ответил.</li>
-  <li>Шлюз вне своей подсети — локальная сеть работает, а Интернет нет.</li>
-  <li>По IP открывается, по имени нет — проблема в DNS.</li>
-  <li>Страница не загружается, и нужно найти, где обрыв, — <code>tracert</code>.</li>
-  <li>Несовпадение дуплекса ищут через <code>show interfaces</code>.</li>
+  <li><b>Syslog</b> — сбор журналов событий;</li>
+  <li><b>SNMP</b> (Simple Network Management Protocol) — мониторинг и управление устройствами;</li>
+  <li><b>NTP</b> (Network Time Protocol) — единое время на устройствах, без которого журналы не сопоставить;</li>
+  <li><b>CDP</b> (Cisco Discovery Protocol) — обнаружение соседних устройств Cisco.</li>
   </ul></li>
-<li><b>Методы поиска неисправностей:</b> снизу вверх (bottom-up), сверху вниз (top-down), «разделяй и властвуй» (divide-and-conquer).</li>
 </ul>
+
+<h4>Команды проверки</h4>
+<div class="scroll"><table><thead><tr><th>Задача</th><th>Cisco IOS</th><th>Windows</th></tr></thead><tbody>
+<tr><td>Связность</td><td><code>ping</code></td><td><code>ping</code></td></tr>
+<tr><td>Путь и место обрыва</td><td><code>traceroute</code></td><td><code>tracert</code></td></tr>
+<tr><td>Настройки IP</td><td><code>show ip interface brief</code></td><td><code>ipconfig</code>, <code>ipconfig /all</code> (с MAC и DHCP)</td></tr>
+<tr><td>Обновить адрес DHCP</td><td>—</td><td><code>ipconfig /release</code>, <code>ipconfig /renew</code></td></tr>
+<tr><td>Детали L1/L2, дуплекс, ошибки</td><td><code>show interfaces</code></td><td>—</td></tr>
+<tr><td>Маршруты</td><td><code>show ip route</code></td><td><code>route print</code>, <code>netstat -r</code></td></tr>
+<tr><td>ARP</td><td><code>show arp</code> или <code>show ip arp</code></td><td><code>arp -a</code></td></tr>
+<tr><td>MAC-таблица</td><td><code>show mac address-table</code></td><td>—</td></tr>
+<tr><td>Соседи</td><td><code>show cdp neighbors</code></td><td>—</td></tr>
+<tr><td>Конфигурация и версия</td><td><code>show running-config</code>, <code>show version</code></td><td>—</td></tr>
+<tr><td>DNS</td><td>—</td><td><code>nslookup</code>, <code>ipconfig /displaydns</code></td></tr>
+<tr><td>Соединения</td><td>—</td><td><code>netstat</code></td></tr>
+<tr><td>Отладка</td><td><code>debug …</code>, <code>undebug all</code>; <code>terminal monitor</code> — вывод в Telnet или SSH</td><td>—</td></tr>
+</tbody></table></div>
+
+<h4>Поиск неисправностей</h4>
+<p><b>Общий порядок:</b> определить проблему (симптомы, опрос пользователя) → выдвинуть теорию о причине → проверить её → составить план → выполнить → проверить результат и предупредить повторение → задокументировать.</p>
+<div class="scroll"><table><thead><tr><th>Подход</th><th>Когда применять</th></tr></thead><tbody>
+<tr><td>Bottom-up — снизу вверх</td><td>Подозрение на физику: начать с кабелей и портов</td></tr>
+<tr><td>Top-down — сверху вниз</td><td>Проблема явно в приложении</td></tr>
+<tr><td>Divide-and-conquer — разделяй и властвуй</td><td>Начать со среднего уровня (например, ping) и сузить поиск</td></tr>
+<tr><td>Follow-the-path — по пути пакета</td><td>Пройти путь от источника до получателя</td></tr>
+<tr><td>Substitution — замена</td><td>Поставить заведомо исправный компонент</td></tr>
+<tr><td>Comparison — сравнение</td><td>Сравнить с рабочей конфигурацией</td></tr>
+<tr><td>Educated guess — предположение по опыту</td><td>Опираясь на опыт и симптомы</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Симптом</th><th>Вероятная причина</th></tr></thead><tbody>
+<tr><td>Адрес 169.254.x.x</td><td>DHCP-сервер недоступен (APIPA)</td></tr>
+<tr><td>Локальная сеть работает, Интернет — нет</td><td>Неверный шлюз по умолчанию (например, вне своей подсети)</td></tr>
+<tr><td>По IP открывается, по имени — нет</td><td>DNS</td></tr>
+<tr><td>Страница грузится долго и не открывается</td><td>Найти место обрыва через <code>tracert</code></td></tr>
+<tr><td>Ошибки CRC, поздние коллизии, медленно</td><td>Несовпадение дуплекса — <code>show interfaces</code></td></tr>
+<tr><td>Нет подключённых сетей в таблице маршрутизации</td><td>Интерфейсы выключены: не введена <code>no shutdown</code></td></tr>
+</tbody></table></div>
+
+<h4>CEF</h4>
+<p><b>CEF</b> (Cisco Express Forwarding — быстрая пересылка Cisco) ускоряет пересылку пакетов и включён по умолчанию. Состоит из двух таблиц:</p>
 <ul>
-<li><b>Иерархическая модель:</b> core (быстрая магистраль), distribution (политики и маршрутизация между VLAN), access (подключение пользователей). В малой сети ядро и распределение часто объединены (collapsed core).</li>
-<li><b>План IP-адресов</b> нужен, чтобы избежать дублирования адресов, контролировать доступ, следить за безопасностью и производительностью. Документация: физическая и логическая топология, таблица адресов, список оборудования.</li>
-<li><b>Порядок поиска неисправности:</b> определить проблему → выдвинуть теорию о причине → проверить её → составить план → выполнить → проверить результат → задокументировать. Кроме bottom-up, top-down и divide-and-conquer есть замена заведомо исправным (substitution), сравнение с рабочим (comparison) и предположение по опыту (educated guess).</li>
-<li>Службы: Syslog — журналы, SNMP — мониторинг, NTP — единое время, без которого журналы разных устройств не сопоставить.</li>
-<li><b>CEF</b> (тема CCNA 2, но встречается в банках): FIB — копия таблицы маршрутизации для решения на L3; adjacency table хранит <b>L2 next hops</b> — готовые заголовки для соседей. CEF включён по умолчанию. Сопоставление MAC и IPv4 хранит ARP-таблица.</li>
+<li><b>FIB</b> (Forwarding Information Base) — копия таблицы маршрутизации для решения на 3-м уровне;</li>
+<li><b>adjacency table</b> (таблица смежности) — <b>L2 next hops</b>, готовые заголовки 2-го уровня для соседей.</li>
 </ul>
+<p>Сопоставление MAC и IPv4 хранит ARP-таблица. Эта тема из курса CCNA 2, но в банках вопросов встречается.</p>
+<div class="key"><b>В тесте</b><ul><li>Debug по умолчанию идёт на консоль. Детали L1/L2 порта показывает <code>show interfaces</code>. Источник traceroute на маршрутизаторе — IP выходного интерфейса.</li><li>Проблема с задержкой видна по росту времени ping, а не по изменению RAM или полосы.</li></ul></div>
+</article>
+
+<section class="gh gl-h" data-g="0"><h2>Справочник</h2></section>
+<article class="mod" id="mod-gl"><h3>Словарь сокращений <span class="en">Glossary</span></h3>
+<p class="lead">Все сокращения из курса и тестов: расшифровка и коротко — что это и зачем. Начните вводить, чтобы найти.</p>
+<input type="search" id="gl-q" class="glq" placeholder="Например: VLSM, DHCP, шлюз" aria-label="Поиск в словаре">
+<div class="scroll"><table class="gl"><thead><tr><th>Сокращение</th><th>Расшифровка</th><th>Что это и зачем</th></tr></thead><tbody>
+<tr><td>AAA</td><td>Authentication, Authorization, Accounting</td><td>Модель контроля доступа: кто ты, что тебе можно, что ты делал</td></tr>
+<tr><td>ACK</td><td>Acknowledgment</td><td>Флаг и сообщение подтверждения в TCP; DHCPACK — подтверждение аренды адреса</td></tr>
+<tr><td>ACL</td><td>Access Control List</td><td>Список правил, какой трафик пропустить или запретить на маршрутизаторе или межсетевом экране</td></tr>
+<tr><td>AD</td><td>Administrative Distance</td><td>Административное расстояние: насколько маршрутизатор доверяет источнику маршрута; меньше — лучше</td></tr>
+<tr><td>ADSL / SDSL</td><td>Asymmetric / Symmetric DSL</td><td>Асимметричная (загрузка быстрее отдачи) и симметричная цифровая абонентская линия</td></tr>
+<tr><td>AES</td><td>Advanced Encryption Standard</td><td>Стойкий алгоритм шифрования, используется в WPA2</td></tr>
+<tr><td>ANSI</td><td>American National Standards Institute</td><td>Американский институт стандартов</td></tr>
+<tr><td>APIPA</td><td>Automatic Private IP Addressing</td><td>Адрес 169.254.x.x, который Windows назначает себе без DHCP</td></tr>
+<tr><td>ARP</td><td>Address Resolution Protocol</td><td>Находит MAC-адрес по IPv4-адресу в локальной сети</td></tr>
+<tr><td>AUX</td><td>Auxiliary port</td><td>Вспомогательный порт устройства Cisco для удалённого доступа через модем</td></tr>
+<tr><td>BIA</td><td>Burned-In Address</td><td>MAC-адрес, прошитый в сетевую карту</td></tr>
+<tr><td>BYOD</td><td>Bring Your Own Device</td><td>Сотрудники работают с личных устройств в корпоративной сети</td></tr>
+<tr><td>CAM</td><td>Content Addressable Memory</td><td>Память, в которой коммутатор хранит таблицу MAC-адресов</td></tr>
+<tr><td>CCNA</td><td>Cisco Certified Network Associate</td><td>Базовая сертификация сетевого инженера Cisco</td></tr>
+<tr><td>CDP</td><td>Cisco Discovery Protocol</td><td>Обнаружение соседних устройств Cisco</td></tr>
+<tr><td>CEF</td><td>Cisco Express Forwarding</td><td>Ускоренная пересылка пакетов на основе FIB и таблицы смежности</td></tr>
+<tr><td>CIA</td><td>Confidentiality, Integrity, Availability</td><td>Три цели безопасности: конфиденциальность, целостность, доступность</td></tr>
+<tr><td>CLI</td><td>Command-Line Interface</td><td>Командная строка для настройки устройств</td></tr>
+<tr><td>CNAME</td><td>Canonical Name</td><td>Запись DNS-псевдонима</td></tr>
+<tr><td>CRC</td><td>Cyclic Redundancy Check</td><td>Циклический код для обнаружения ошибок в кадре</td></tr>
+<tr><td>CSMA/CA</td><td>Carrier Sense Multiple Access with Collision Avoidance</td><td>Доступ к среде с предотвращением коллизий (Wi-Fi)</td></tr>
+<tr><td>CSMA/CD</td><td>Carrier Sense Multiple Access with Collision Detection</td><td>Доступ к среде с обнаружением коллизий (полудуплексный Ethernet)</td></tr>
+<tr><td>DAD</td><td>Duplicate Address Detection</td><td>Проверка в IPv6, что адрес не занят другим узлом</td></tr>
+<tr><td>DAI</td><td>Dynamic ARP Inspection</td><td>Защита коммутатора от подмены ARP</td></tr>
+<tr><td>DHCP</td><td>Dynamic Host Configuration Protocol</td><td>Автоматически выдаёт хостам IP, маску, шлюз и DNS</td></tr>
+<tr><td>DMZ</td><td>Demilitarized Zone</td><td>Изолированный сегмент для публичных серверов</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td><td>Переводит доменные имена в IP-адреса</td></tr>
+<tr><td>DoS / DDoS</td><td>Denial of Service / Distributed DoS</td><td>Атака «отказ в обслуживании», в том числе с множества машин</td></tr>
+<tr><td>DORA</td><td>Discover, Offer, Request, Acknowledgment</td><td>Четыре шага получения адреса по DHCP</td></tr>
+<tr><td>DS / DSCP</td><td>Differentiated Services / DS Code Point</td><td>Поле приоритета в заголовке IP для QoS</td></tr>
+<tr><td>DSL</td><td>Digital Subscriber Line</td><td>Высокоскоростной Интернет по телефонной линии</td></tr>
+<tr><td>ECN</td><td>Explicit Congestion Notification</td><td>Уведомление о перегрузке в заголовке IP</td></tr>
+<tr><td>EIGRP</td><td>Enhanced Interior Gateway Routing Protocol</td><td>Протокол динамической маршрутизации Cisco (код D в таблице)</td></tr>
+<tr><td>EMI</td><td>ElectroMagnetic Interference</td><td>Электромагнитные помехи (двигатели, лампы)</td></tr>
+<tr><td>EUI-64</td><td>Extended Unique Identifier, 64 бита</td><td>Способ построить Interface ID IPv6 из MAC-адреса</td></tr>
+<tr><td>FCS</td><td>Frame Check Sequence</td><td>Поле в конце кадра с CRC для обнаружения ошибок</td></tr>
+<tr><td>FIB</td><td>Forwarding Information Base</td><td>Таблица пересылки CEF, копия таблицы маршрутизации</td></tr>
+<tr><td>FIN</td><td>Finish</td><td>Флаг TCP: завершить соединение</td></tr>
+<tr><td>FTP</td><td>File Transfer Protocol</td><td>Передача файлов по TCP, порты 21 (управление) и 20 (данные)</td></tr>
+<tr><td>GUA</td><td>Global Unicast Address</td><td>Глобальный маршрутизируемый IPv6-адрес (2000::/3)</td></tr>
+<tr><td>GUI</td><td>Graphical User Interface</td><td>Графический интерфейс</td></tr>
+<tr><td>HDLC</td><td>High-Level Data Link Control</td><td>Протокол 2-го уровня для последовательных WAN-каналов</td></tr>
+<tr><td>HTML</td><td>HyperText Markup Language</td><td>Язык разметки веб-страниц</td></tr>
+<tr><td>HTTP / HTTPS</td><td>HyperText Transfer Protocol / HTTP Secure</td><td>Протокол веба (порт 80) и его защищённая версия (443)</td></tr>
+<tr><td>IANA</td><td>Internet Assigned Numbers Authority</td><td>Распределяет IP-адреса, номера портов, домены верхнего уровня</td></tr>
+<tr><td>ICANN</td><td>Internet Corporation for Assigned Names and Numbers</td><td>Координирует систему имён и адресов Интернета</td></tr>
+<tr><td>ICMP</td><td>Internet Control Message Protocol</td><td>Служебные сообщения об ошибках и проверка связи (ping, traceroute)</td></tr>
+<tr><td>IDS / IPS</td><td>Intrusion Detection / Prevention System</td><td>Система обнаружения / предотвращения вторжений</td></tr>
+<tr><td>IEEE</td><td>Institute of Electrical and Electronics Engineers</td><td>Стандарты LAN: 802.3 Ethernet, 802.11 Wi-Fi</td></tr>
+<tr><td>IETF</td><td>Internet Engineering Task Force</td><td>Разрабатывает протоколы Интернета, публикует RFC</td></tr>
+<tr><td>IHL</td><td>Internet Header Length</td><td>Длина заголовка IPv4 в 32-битных словах (минимум 5)</td></tr>
+<tr><td>IMAP</td><td>Internet Message Access Protocol</td><td>Получение почты с хранением на сервере, порт 143</td></tr>
+<tr><td>IOS</td><td>Internetwork Operating System</td><td>Операционная система устройств Cisco</td></tr>
+<tr><td>IoT</td><td>Internet of Things</td><td>Интернет вещей: датчики и бытовые устройства в сети</td></tr>
+<tr><td>IP</td><td>Internet Protocol</td><td>Протокол 3-го уровня: адресация и доставка пакетов между сетями</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td><td>Международная организация по стандартизации, автор модели OSI</td></tr>
+<tr><td>ISP</td><td>Internet Service Provider</td><td>Интернет-провайдер</td></tr>
+<tr><td>ITN</td><td>Introduction to Networks</td><td>Первый курс программы CCNA</td></tr>
+<tr><td>ITU-T</td><td>International Telecommunication Union, Telecommunication Standardization Sector</td><td>Международные стандарты телекоммуникаций</td></tr>
+<tr><td>LAN</td><td>Local Area Network</td><td>Локальная сеть одной организации на небольшой территории</td></tr>
+<tr><td>LC / SC / ST</td><td>Lucent Connector / Subscriber Connector / Straight Tip</td><td>Типы оптических разъёмов</td></tr>
+<tr><td>LED</td><td>Light-Emitting Diode</td><td>Светодиод, источник света в многомодовом волокне</td></tr>
+<tr><td>LLA</td><td>Link-Local Address</td><td>Локальный адрес IPv6 (FE80::/10), обязателен на каждом интерфейсе</td></tr>
+<tr><td>LLC</td><td>Logical Link Control</td><td>Верхний подуровень канального уровня, связь с протоколами L3</td></tr>
+<tr><td>MAC</td><td>Media Access Control</td><td>Подуровень канального уровня и физический 48-битный адрес устройства</td></tr>
+<tr><td>MAN</td><td>Metropolitan Area Network</td><td>Городская сеть</td></tr>
+<tr><td>MDI / MDIX</td><td>Medium Dependent Interface / MDI crossover</td><td>Распиновка порта: у ПК и маршрутизатора MDI, у коммутатора MDIX; Auto-MDIX подстраивается сам</td></tr>
+<tr><td>MITM</td><td>Man-in-the-Middle</td><td>Атака «человек посередине»: перехват трафика между двумя сторонами</td></tr>
+<tr><td>MMF / SMF</td><td>Multimode Fiber / Single-Mode Fiber</td><td>Многомодовое (LED, короче) и одномодовое (лазер, дальше) оптоволокно</td></tr>
+<tr><td>MOTD</td><td>Message Of The Day</td><td>Баннер «сообщение дня» при входе на устройство</td></tr>
+<tr><td>MSS</td><td>Maximum Segment Size</td><td>Максимальный размер данных в TCP-сегменте</td></tr>
+<tr><td>MTU</td><td>Maximum Transmission Unit</td><td>Максимальный размер пакета для канала (Ethernet — 1500 байт)</td></tr>
+<tr><td>MX</td><td>Mail Exchange</td><td>Запись DNS с почтовым сервером домена</td></tr>
+<tr><td>NA / NS</td><td>Neighbor Advertisement / Neighbor Solicitation</td><td>Сообщения ICMPv6, аналог ARP-ответа и ARP-запроса</td></tr>
+<tr><td>NAT / PAT</td><td>Network Address Translation / Port Address Translation</td><td>Трансляция частных адресов в публичный (PAT — много устройств через один адрес по портам)</td></tr>
+<tr><td>NAT64</td><td>NAT IPv6 → IPv4</td><td>Трансляция пакетов между IPv6 и IPv4</td></tr>
+<tr><td>ND</td><td>Neighbor Discovery</td><td>Обнаружение соседей и маршрутизаторов в IPv6</td></tr>
+<tr><td>NIC</td><td>Network Interface Card</td><td>Сетевой адаптер</td></tr>
+<tr><td>NTP</td><td>Network Time Protocol</td><td>Синхронизация времени на устройствах</td></tr>
+<tr><td>NVRAM</td><td>Non-Volatile RAM</td><td>Энергонезависимая память, хранит startup-config</td></tr>
+<tr><td>OSI</td><td>Open Systems Interconnection</td><td>Эталонная 7-уровневая модель сетевого взаимодействия</td></tr>
+<tr><td>OSPF</td><td>Open Shortest Path First</td><td>Открытый протокол динамической маршрутизации (код O)</td></tr>
+<tr><td>OTDR</td><td>Optical Time-Domain Reflectometer</td><td>Прибор для проверки оптоволокна</td></tr>
+<tr><td>OUI</td><td>Organizationally Unique Identifier</td><td>Первые 24 бита MAC-адреса — код производителя</td></tr>
+<tr><td>P2P</td><td>Peer-to-Peer</td><td>Одноранговая сеть: устройства равноправны, без выделенного сервера</td></tr>
+<tr><td>PAN / WPAN</td><td>(Wireless) Personal Area Network</td><td>Персональная сеть вокруг человека (Bluetooth)</td></tr>
+<tr><td>PDU</td><td>Protocol Data Unit</td><td>Единица данных уровня: сегмент, пакет, кадр, биты</td></tr>
+<tr><td>PMTUD</td><td>Path MTU Discovery</td><td>Определение наибольшего размера пакета на всём пути</td></tr>
+<tr><td>POP3</td><td>Post Office Protocol v3</td><td>Получение почты с удалением с сервера, порт 110</td></tr>
+<tr><td>POST</td><td>Power-On Self-Test</td><td>Самотестирование оборудования при включении</td></tr>
+<tr><td>PPP</td><td>Point-to-Point Protocol</td><td>Протокол 2-го уровня для каналов «точка-точка»</td></tr>
+<tr><td>QoS</td><td>Quality of Service</td><td>Приоритизация трафика при перегрузке</td></tr>
+<tr><td>RA / RS</td><td>Router Advertisement / Router Solicitation</td><td>Сообщения ICMPv6: объявление и запрос маршрутизатора</td></tr>
+<tr><td>RADIUS / TACACS+</td><td>Remote Authentication Dial-In User Service / Terminal Access Controller Access-Control System Plus</td><td>Серверы централизованной AAA</td></tr>
+<tr><td>RAM / ROM</td><td>Random Access Memory / Read-Only Memory</td><td>Оперативная память (стирается) и постоянная (загрузчик, POST)</td></tr>
+<tr><td>RFC</td><td>Request for Comments</td><td>Документ IETF с описанием протокола или стандарта</td></tr>
+<tr><td>RFI</td><td>Radio Frequency Interference</td><td>Радиочастотные помехи</td></tr>
+<tr><td>RIR</td><td>Regional Internet Registry</td><td>Региональный регистратор IP-адресов (RIPE NCC, ARIN и др.)</td></tr>
+<tr><td>RJ-45</td><td>Registered Jack 45</td><td>8-контактный разъём витой пары</td></tr>
+<tr><td>RSA</td><td>Rivest–Shamir–Adleman</td><td>Алгоритм шифрования с открытым ключом; ключи нужны для SSH</td></tr>
+<tr><td>RTT</td><td>Round-Trip Time</td><td>Время прохождения пакета туда и обратно</td></tr>
+<tr><td>SAE</td><td>Simultaneous Authentication of Equals</td><td>Механизм аутентификации в WPA3</td></tr>
+<tr><td>SAN</td><td>Storage Area Network</td><td>Сеть хранения данных</td></tr>
+<tr><td>SFD</td><td>Start Frame Delimiter</td><td>Байт, отмечающий начало кадра Ethernet</td></tr>
+<tr><td>SLAAC</td><td>Stateless Address Autoconfiguration</td><td>Самостоятельная настройка IPv6-адреса по RA без DHCP-сервера</td></tr>
+<tr><td>SMB</td><td>Server Message Block</td><td>Общие файлы и принтеры Windows, порт 445</td></tr>
+<tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td><td>Отправка почты, порт 25</td></tr>
+<tr><td>SNMP</td><td>Simple Network Management Protocol</td><td>Мониторинг и управление сетевыми устройствами</td></tr>
+<tr><td>SPI</td><td>Stateful Packet Inspection</td><td>Межсетевой экран, пропускающий только ответы на внутренние запросы</td></tr>
+<tr><td>SSH</td><td>Secure Shell</td><td>Защищённый (шифрованный) удалённый доступ к CLI, порт 22</td></tr>
+<tr><td>SSID</td><td>Service Set Identifier</td><td>Имя беспроводной сети</td></tr>
+<tr><td>STP</td><td>Shielded Twisted Pair</td><td>Экранированная витая пара</td></tr>
+<tr><td>SVI</td><td>Switch Virtual Interface</td><td>Виртуальный интерфейс VLAN на коммутаторе для управления</td></tr>
+<tr><td>SYN</td><td>Synchronize</td><td>Флаг TCP: начать соединение</td></tr>
+<tr><td>TCP</td><td>Transmission Control Protocol</td><td>Надёжный транспортный протокол с установлением соединения</td></tr>
+<tr><td>TFTP</td><td>Trivial File Transfer Protocol</td><td>Простая передача файлов по UDP 69, без аутентификации</td></tr>
+<tr><td>TIA/EIA</td><td>Telecommunications Industry Association / Electronic Industries Alliance</td><td>Кабельные стандарты, разводка T568A и T568B</td></tr>
+<tr><td>TKIP</td><td>Temporal Key Integrity Protocol</td><td>Шифрование WPA с динамическими ключами</td></tr>
+<tr><td>TLD</td><td>Top-Level Domain</td><td>Домен верхнего уровня: .com, .org, .ru</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td><td>Шифрование соединения (основа HTTPS)</td></tr>
+<tr><td>TTL / Hop Limit</td><td>Time To Live</td><td>Счётчик переходов в заголовке IP; при 0 пакет отбрасывается</td></tr>
+<tr><td>UDP</td><td>User Datagram Protocol</td><td>Быстрый транспортный протокол без соединения и гарантий</td></tr>
+<tr><td>ULA</td><td>Unique Local Address</td><td>Локальный IPv6-адрес организации (FC00::/7)</td></tr>
+<tr><td>URL</td><td>Uniform Resource Locator</td><td>Адрес ресурса в Интернете</td></tr>
+<tr><td>UTP</td><td>Unshielded Twisted Pair</td><td>Неэкранированная витая пара, основной кабель LAN</td></tr>
+<tr><td>VLAN</td><td>Virtual LAN</td><td>Логическое разделение коммутатора на отдельные сети</td></tr>
+<tr><td>VLSM</td><td>Variable Length Subnet Mask</td><td>Подсети разного размера с разными масками</td></tr>
+<tr><td>VoIP</td><td>Voice over IP</td><td>Передача голоса по IP-сети</td></tr>
+<tr><td>VPN</td><td>Virtual Private Network</td><td>Зашифрованный туннель для безопасного удалённого доступа</td></tr>
+<tr><td>VTY</td><td>Virtual Teletype</td><td>Виртуальные линии для удалённых сеансов Telnet и SSH</td></tr>
+<tr><td>WAN</td><td>Wide Area Network</td><td>Глобальная сеть на больших расстояниях, обычно через провайдера</td></tr>
+<tr><td>WAP</td><td>Wireless Access Point</td><td>Беспроводная точка доступа</td></tr>
+<tr><td>WEP / WPA / WPA2 / WPA3</td><td>Wired Equivalent Privacy / Wi-Fi Protected Access</td><td>Протоколы защиты Wi-Fi, от слабого к современному</td></tr>
+<tr><td>WiMAX</td><td>Worldwide Interoperability for Microwave Access</td><td>Беспроводной широкополосный доступ на большие расстояния (802.16)</td></tr>
+<tr><td>WISP</td><td>Wireless Internet Service Provider</td><td>Провайдер беспроводного доступа к Интернету</td></tr>
+<tr><td>WLAN</td><td>Wireless LAN</td><td>Беспроводная локальная сеть (Wi-Fi)</td></tr>
+</tbody></table></div>
 </article>
 
   </div>
@@ -1065,6 +1876,11 @@ app.addEventListener('input', e => {
 app.addEventListener('change', e => {
   if (e.target.id === 'qa-hide') { qaHide = e.target.checked; store.set('qahide', qaHide); renderQAList(); }
   if (e.target.id === 'qa-x') { qaX = e.target.checked; store.set('qax', qaX); renderQAList(); }
+});
+theoryEl.addEventListener('input', e => {
+  if (e.target.id !== 'gl-q') return;
+  const t = norm(e.target.value.trim());
+  for (const r of theoryEl.querySelectorAll('.gl tbody tr')) r.hidden = !!t && !norm(r.textContent).includes(t);
 });
 theoryEl.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
